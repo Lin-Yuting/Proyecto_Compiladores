@@ -1,0 +1,8 @@
+program test_02;
+var
+  num_a : int;
+main {
+  num_a = 1;
+  print("hello", num_a);
+}
+end

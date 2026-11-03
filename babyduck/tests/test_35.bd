@@ -1,0 +1,8 @@
+program test_35;
+var cont_i : int;
+main {
+  cont_i = 0;
+  while (cont_i < 3) do cont_i = cont_i + 1; ;
+  while (cont_i > 0) do [ print("hello"); cont_i = cont_i - 1; ] ;
+}
+end

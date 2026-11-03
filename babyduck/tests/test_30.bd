@@ -1,0 +1,6 @@
+program test_30;
+var _abc : int;
+main {
+  print("hello");
+}
+end

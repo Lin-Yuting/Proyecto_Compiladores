@@ -1,0 +1,6 @@
+program test_33;
+var if : int;
+main {
+  print("hello");
+}
+end

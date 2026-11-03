@@ -1,0 +1,8 @@
+program test_13;
+main {
+  print("hello");
+  print("");
+  print("hello world 123 !#$%&/()=?");
+  print("hello", "hello");
+}
+end

@@ -1,0 +1,9 @@
+program test_14;
+var num_a : int;
+    val_x : float;
+main {
+  num_a = 2;
+  val_x = 1.5;
+  print("hello", num_a, val_x, num_a + val_x, 5, 2.5, "hello");
+}
+end

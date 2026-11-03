@@ -1,0 +1,9 @@
+program test_12;
+var val_x, val_y : float;
+main {
+  val_x = 3.14;
+  val_y = 0.5;
+  val_x = val_y * 100.0;
+  print("hello", val_x, val_y);
+}
+end

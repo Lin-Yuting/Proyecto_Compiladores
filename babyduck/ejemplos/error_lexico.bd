@@ -1,0 +1,6 @@
+program mi_prog;
+var num_a, num_b : int;
+main {
+  if (num_a ! num_b) print("hola"); ;
+}
+end

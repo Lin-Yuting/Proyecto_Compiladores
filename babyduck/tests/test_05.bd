@@ -1,0 +1,9 @@
+program test_05;
+var
+  num_a, num_b, num_c : int;
+  val_x, val_y : float;
+  otro_n : int;
+main {
+  print("hello");
+}
+end

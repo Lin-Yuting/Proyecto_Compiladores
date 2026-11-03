@@ -1,0 +1,6 @@
+program test_45;
+var num_a : int;
+main {
+  while (num_a < 3) num_a = num_a + 1; ;
+}
+end

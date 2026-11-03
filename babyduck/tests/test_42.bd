@@ -1,0 +1,6 @@
+program test_42;
+var num_a : int;
+main {
+  if (num_a >= 5) print("hello"); ;
+}
+end

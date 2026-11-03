@@ -1,0 +1,6 @@
+program mi_prog;
+var contador : int;
+main {
+  contador = 1;
+}
+end

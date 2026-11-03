@@ -1,0 +1,9 @@
+program test_34;
+var num_a : int;
+main {
+  num_a = 5;
+  if (num_a > 0) print("hello"); ;
+  if (num_a < 0) print("hello"); else print("hello"); ;
+  if (num_a != 0) [ print("hello"); num_a = 0; ] else [ print("hello"); ] ;
+}
+end

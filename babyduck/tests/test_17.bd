@@ -1,0 +1,6 @@
+program test_17;
+var val_x : float;
+main {
+  val_x = .5;
+}
+end

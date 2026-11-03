@@ -1,0 +1,12 @@
+program test_15;
+var num_a : int;
+    val_x : float;
+main {
+  num_a = -7;
+  num_a = +3;
+  val_x = -2.75;
+  val_x = num_a * -1.5;
+  num_a = 4 - -num_a;
+  print("hello", -1, +2.5);
+}
+end

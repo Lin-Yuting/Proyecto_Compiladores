@@ -1,0 +1,5 @@
+program test_22;
+main {
+  print("hello);
+}
+end

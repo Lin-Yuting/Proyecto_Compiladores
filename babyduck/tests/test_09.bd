@@ -1,0 +1,8 @@
+program test_09;
+void say_hello() {
+  print("hello");
+};
+main {
+  say_hello();
+}
+end

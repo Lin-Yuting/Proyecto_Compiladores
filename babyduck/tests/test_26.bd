@@ -1,0 +1,6 @@
+program test_26;
+var txt_s : string;
+main {
+  print("hello");
+}
+end

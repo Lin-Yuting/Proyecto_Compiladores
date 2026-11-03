@@ -1,0 +1,7 @@
+program mi_prog;
+var num_a : int;
+main {
+  num_a = 5
+  print(num_a);
+}
+end

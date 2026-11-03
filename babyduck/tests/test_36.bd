@@ -1,0 +1,10 @@
+program test_36;
+var num_a, num_b : int;
+main {
+  read(num_a);
+  read(num_b);
+  if (num_a + 1 > num_b * 2) print("hello"); ;
+  if (num_a < num_b) print("hello"); ;
+  if (num_a != num_b) print("hello"); ;
+}
+end

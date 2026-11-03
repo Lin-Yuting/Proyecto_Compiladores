@@ -1,0 +1,6 @@
+program test_19;
+var num_a : int;
+main {
+  num_a = 1,000;
+}
+end

@@ -1,0 +1,8 @@
+program test_27;
+var a_1, Var_X, x9_y9, ab12_3 : int;
+    program_1, end_x, if_a : float;
+main {
+  a_1 = 1;
+  print("hello", Var_X, x9_y9, ab12_3, program_1, end_x, if_a);
+}
+end

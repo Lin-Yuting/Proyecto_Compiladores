@@ -1,0 +1,6 @@
+program test_28;
+var contador : int;
+main {
+  print("hello");
+}
+end

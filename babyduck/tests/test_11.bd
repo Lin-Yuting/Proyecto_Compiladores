@@ -1,0 +1,9 @@
+program test_11;
+var num_a, num_b : int;
+main {
+  num_a = 0;
+  num_b = 12345;
+  num_a = num_b + 7;
+  print("hello", num_a, num_b);
+}
+end

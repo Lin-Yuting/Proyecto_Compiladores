@@ -1,0 +1,10 @@
+program test_37;
+var num_a : int;
+int suma_ab(val_a : int, val_b : int) [
+  { print("hello", val_a + val_b); }
+];
+main {
+  num_a = suma_ab(1, 2); ;
+  num_a = suma_ab(num_a, 3); * 2;
+}
+end

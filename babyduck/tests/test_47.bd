@@ -1,0 +1,5 @@
+program test_47;
+main {
+  read(5);
+}
+end

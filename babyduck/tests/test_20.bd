@@ -1,0 +1,6 @@
+program test_20;
+var num_a : int;
+main {
+  num_a = --5;
+}
+end

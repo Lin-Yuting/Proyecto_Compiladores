@@ -1,0 +1,32 @@
+program test_04;
+var
+  num_a, num_b : int;
+  num_x : float;
+void say_hello(veces_n : int) [
+  var cont_i : int;
+  {
+    cont_i = 0;
+    while (cont_i < veces_n) do [ print("hello"); cont_i = cont_i + 1; ] ;
+  }
+];
+int suma_ab(val_a : int, val_b : int) [
+  {
+    print("hello", val_a + val_b);
+  }
+];
+float mitad_x(val_x : float) [
+  var res_x : float;
+  {
+    res_x = val_x / 2.0;
+    print("hello", res_x);
+  }
+];
+main {
+  num_a = 3;
+  num_b = 4;
+  num_x = 7.5;
+  say_hello(num_a);
+  suma_ab(num_a, num_b);
+  mitad_x(num_x);
+}
+end

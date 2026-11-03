@@ -1,0 +1,36 @@
+program mi_prog;
+var
+  num_a, num_b, num_c : int;
+  mi_prom : float;
+
+void mi_imprime(val_x : int, val_y : float) [
+  var mi_tmp : int;
+  {
+    mi_tmp = val_x * 2;
+    print("tmp = ", mi_tmp, val_y);
+  }
+];
+
+int mi_suma(val_x : int, val_y : int) [
+  {
+    print(val_x + val_y);
+  }
+];
+
+void sin_params() [
+  { print("hola"); }
+];
+
+main {
+  read(num_a);
+  num_b = 10;
+  num_c = -3;
+  mi_prom = (num_a + num_b) / 2.5 - +1;
+  if (num_a > num_b) [ print("a mayor"); num_c = num_a - num_b; ] else print("b mayor o igual"); ;
+  if (num_a != num_b) print("distintos", num_a, "y", num_b); ;
+  while (num_c < 10) do num_c = num_c + 1; ;
+  mi_imprime(num_a, mi_prom);
+  sin_params();
+  num_b = mi_suma(num_a, num_c); * 2;
+}
+end

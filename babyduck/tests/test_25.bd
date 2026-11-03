@@ -1,0 +1,6 @@
+program test_25;
+var num_a : int;
+main {
+  num_a = "hello";
+}
+end
