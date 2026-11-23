@@ -48,8 +48,10 @@
 #line 33 "parser.y"
 
   #include <string>
+  #include "semantica.hpp"
+  #include "cuadruplos.hpp"
 
-#line 53 "parser.hpp"
+#line 55 "parser.hpp"
 
 # include <cassert>
 # include <cstdlib> // std::abort
@@ -189,7 +191,7 @@
 #endif
 
 namespace yy {
-#line 193 "parser.hpp"
+#line 195 "parser.hpp"
 
 
 
@@ -408,11 +410,22 @@ namespace yy {
     /// An auxiliary type to compute the largest semantic type.
     union union_type
     {
+      // id_factor
+      char dummy1[sizeof (bool)];
+
+      // compare_operator
+      // sum_sub_operator
+      // multi_division_operator
+      char dummy2[sizeof (semantica::Operador)];
+
+      // type
+      char dummy3[sizeof (semantica::Tipo)];
+
       // "id"
       // "cte.int"
       // "cte.float"
       // "cte.string"
-      char dummy1[sizeof (std::string)];
+      char dummy4[sizeof (std::string)];
     };
 
     /// The size of the largest semantic type.
@@ -556,47 +569,81 @@ namespace yy {
         S_RSQUAREBRACKTS = 36,                   // "]"
         S_YYACCEPT = 37,                         // $accept
         S_programa = 38,                         // programa
-        S_dec_var = 39,                          // dec_var
-        S_var = 40,                              // var
-        S_multi_var = 41,                        // multi_var
-        S_another_var = 42,                      // another_var
-        S_id = 43,                               // id
-        S_more_id = 44,                          // more_id
-        S_type = 45,                             // type
-        S_body = 46,                             // body
-        S_dec_funcs = 47,                        // dec_funcs
-        S_funcs = 48,                            // funcs
-        S_param = 49,                            // param
-        S_multi_param = 50,                      // multi_param
-        S_statements = 51,                       // statements
-        S_multi_statements = 52,                 // multi_statements
-        S_statement = 53,                        // statement
-        S_a_f = 54,                              // a_f
-        S_assign_fcall = 55,                     // assign_fcall
-        S_condition = 56,                        // condition
-        S_else_statement = 57,                   // else_statement
-        S_cycle = 58,                            // cycle
-        S_if_expresiones = 59,                   // if_expresiones
-        S_expresiones = 60,                      // expresiones
-        S_multi_expresion = 61,                  // multi_expresion
-        S_print = 62,                            // print
-        S_obj_to_print = 63,                     // obj_to_print
-        S_print_item = 64,                       // print_item
-        S_more_print = 65,                       // more_print
-        S_read = 66,                             // read
-        S_expresion = 67,                        // expresion
-        S_compare_exp = 68,                      // compare_exp
-        S_compare_operator = 69,                 // compare_operator
-        S_exp = 70,                              // exp
-        S_more_termino = 71,                     // more_termino
-        S_sum_sub_operator = 72,                 // sum_sub_operator
-        S_termino = 73,                          // termino
-        S_multi_factor = 74,                     // multi_factor
-        S_multi_division_operator = 75,          // multi_division_operator
-        S_factor = 76,                           // factor
-        S_id_factor = 77,                        // id_factor
-        S_id_cte = 78,                           // id_cte
-        S_cte = 79                               // cte
+        S_39_1 = 39,                             // $@1
+        S_40_2 = 40,                             // $@2
+        S_dec_var = 41,                          // dec_var
+        S_var = 42,                              // var
+        S_multi_var = 43,                        // multi_var
+        S_44_3 = 44,                             // $@3
+        S_another_var = 45,                      // another_var
+        S_id = 46,                               // id
+        S_47_4 = 47,                             // $@4
+        S_more_id = 48,                          // more_id
+        S_49_5 = 49,                             // $@5
+        S_type = 50,                             // type
+        S_body = 51,                             // body
+        S_dec_funcs = 52,                        // dec_funcs
+        S_53_6 = 53,                             // $@6
+        S_54_7 = 54,                             // $@7
+        S_funcs = 55,                            // funcs
+        S_56_8 = 56,                             // $@8
+        S_57_9 = 57,                             // $@9
+        S_58_10 = 58,                            // $@10
+        S_59_11 = 59,                            // $@11
+        S_param = 60,                            // param
+        S_61_12 = 61,                            // $@12
+        S_multi_param = 62,                      // multi_param
+        S_statements = 63,                       // statements
+        S_multi_statements = 64,                 // multi_statements
+        S_statement = 65,                        // statement
+        S_a_f = 66,                              // a_f
+        S_67_13 = 67,                            // $@13
+        S_assign_fcall = 68,                     // assign_fcall
+        S_69_14 = 69,                            // $@14
+        S_70_15 = 70,                            // $@15
+        S_71_16 = 71,                            // $@16
+        S_72_17 = 72,                            // $@17
+        S_condition = 73,                        // condition
+        S_74_18 = 74,                            // $@18
+        S_75_19 = 75,                            // $@19
+        S_else_statement = 76,                   // else_statement
+        S_77_20 = 77,                            // $@20
+        S_cycle = 78,                            // cycle
+        S_79_21 = 79,                            // $@21
+        S_80_22 = 80,                            // $@22
+        S_81_23 = 81,                            // $@23
+        S_if_expresiones = 82,                   // if_expresiones
+        S_expresiones = 83,                      // expresiones
+        S_84_24 = 84,                            // $@24
+        S_multi_expresion = 85,                  // multi_expresion
+        S_print = 86,                            // print
+        S_obj_to_print = 87,                     // obj_to_print
+        S_print_item = 88,                       // print_item
+        S_more_print = 89,                       // more_print
+        S_read = 90,                             // read
+        S_91_25 = 91,                            // $@25
+        S_expresion = 92,                        // expresion
+        S_compare_exp = 93,                      // compare_exp
+        S_94_26 = 94,                            // $@26
+        S_compare_operator = 95,                 // compare_operator
+        S_exp = 96,                              // exp
+        S_97_27 = 97,                            // $@27
+        S_more_termino = 98,                     // more_termino
+        S_99_28 = 99,                            // $@28
+        S_sum_sub_operator = 100,                // sum_sub_operator
+        S_termino = 101,                         // termino
+        S_102_29 = 102,                          // $@29
+        S_multi_factor = 103,                    // multi_factor
+        S_104_30 = 104,                          // $@30
+        S_multi_division_operator = 105,         // multi_division_operator
+        S_factor = 106,                          // factor
+        S_107_31 = 107,                          // $@31
+        S_108_32 = 108,                          // $@32
+        S_id_factor = 109,                       // id_factor
+        S_110_33 = 110,                          // $@33
+        S_111_34 = 111,                          // $@34
+        S_id_cte = 112,                          // id_cte
+        S_cte = 113                              // cte
       };
     };
 
@@ -633,6 +680,20 @@ namespace yy {
       {
         switch (this->kind ())
     {
+      case symbol_kind::S_id_factor: // id_factor
+        value.move< bool > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_compare_operator: // compare_operator
+      case symbol_kind::S_sum_sub_operator: // sum_sub_operator
+      case symbol_kind::S_multi_division_operator: // multi_division_operator
+        value.move< semantica::Operador > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_type: // type
+        value.move< semantica::Tipo > (std::move (that.value));
+        break;
+
       case symbol_kind::S_ID: // "id"
       case symbol_kind::S_CTE_INT: // "cte.int"
       case symbol_kind::S_CTE_FLOAT: // "cte.float"
@@ -659,6 +720,48 @@ namespace yy {
 #else
       basic_symbol (typename Base::kind_type t, const location_type& l)
         : Base (t)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, bool&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const bool& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, semantica::Operador&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const semantica::Operador& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, semantica::Tipo&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const semantica::Tipo& v, const location_type& l)
+        : Base (t)
+        , value (v)
         , location (l)
       {}
 #endif
@@ -701,6 +804,20 @@ namespace yy {
         // Value type destructor.
 switch (yykind)
     {
+      case symbol_kind::S_id_factor: // id_factor
+        value.template destroy< bool > ();
+        break;
+
+      case symbol_kind::S_compare_operator: // compare_operator
+      case symbol_kind::S_sum_sub_operator: // sum_sub_operator
+      case symbol_kind::S_multi_division_operator: // multi_division_operator
+        value.template destroy< semantica::Operador > ();
+        break;
+
+      case symbol_kind::S_type: // type
+        value.template destroy< semantica::Tipo > ();
+        break;
+
       case symbol_kind::S_ID: // "id"
       case symbol_kind::S_CTE_INT: // "cte.int"
       case symbol_kind::S_CTE_FLOAT: // "cte.float"
@@ -825,7 +942,7 @@ switch (yykind)
     };
 
     /// Build a parser object.
-    parser ();
+    parser (semantica::Contexto& sem_yyarg, semantica::GeneradorCuadruplos& gen_yyarg);
     virtual ~parser ();
 
 #if 201103L <= YY_CPLUSPLUS
@@ -1746,12 +1863,15 @@ switch (yykind)
     /// Constants.
     enum
     {
-      yylast_ = 144,     ///< Last index in yytable_.
-      yynnts_ = 43,  ///< Number of nonterminal symbols.
+      yylast_ = 153,     ///< Last index in yytable_.
+      yynnts_ = 77,  ///< Number of nonterminal symbols.
       yyfinal_ = 4 ///< Termination state number.
     };
 
 
+    // User arguments.
+    semantica::Contexto& sem;
+    semantica::GeneradorCuadruplos& gen;
 
   };
 
@@ -1816,6 +1936,20 @@ switch (yykind)
   {
     switch (this->kind ())
     {
+      case symbol_kind::S_id_factor: // id_factor
+        value.copy< bool > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_compare_operator: // compare_operator
+      case symbol_kind::S_sum_sub_operator: // sum_sub_operator
+      case symbol_kind::S_multi_division_operator: // multi_division_operator
+        value.copy< semantica::Operador > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_type: // type
+        value.copy< semantica::Tipo > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_ID: // "id"
       case symbol_kind::S_CTE_INT: // "cte.int"
       case symbol_kind::S_CTE_FLOAT: // "cte.float"
@@ -1854,6 +1988,20 @@ switch (yykind)
     super_type::move (s);
     switch (this->kind ())
     {
+      case symbol_kind::S_id_factor: // id_factor
+        value.move< bool > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_compare_operator: // compare_operator
+      case symbol_kind::S_sum_sub_operator: // sum_sub_operator
+      case symbol_kind::S_multi_division_operator: // multi_division_operator
+        value.move< semantica::Operador > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_type: // type
+        value.move< semantica::Tipo > (YY_MOVE (s.value));
+        break;
+
       case symbol_kind::S_ID: // "id"
       case symbol_kind::S_CTE_INT: // "cte.int"
       case symbol_kind::S_CTE_FLOAT: // "cte.float"
@@ -1927,18 +2075,18 @@ switch (yykind)
 
 
 } // yy
-#line 1931 "parser.hpp"
+#line 2079 "parser.hpp"
 
 
 // "%code provides" blocks.
-#line 37 "parser.y"
+#line 47 "parser.y"
 
   /* Firma de yylex que usan el lexer y el main. */
   #define YY_DECL yy::parser::symbol_type yylex()
   YY_DECL;
   extern yy::location loc;
 
-#line 1942 "parser.hpp"
+#line 2090 "parser.hpp"
 
 
 #endif // !YY_YY_PARSER_HPP_INCLUDED

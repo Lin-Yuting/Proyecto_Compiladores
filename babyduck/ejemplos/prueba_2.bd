@@ -1,0 +1,10 @@
+program prueba_2;
+var num_a, num_b : int;
+    val_x : float;
+main {
+  read(num_a);
+  num_b = num_a - 2 - 1;
+  val_x = -num_a * (num_b + 1);
+  print("resultado", val_x, num_a > num_b);
+}
+end

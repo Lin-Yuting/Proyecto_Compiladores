@@ -8,8 +8,8 @@
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall
 
-babyduck: parser.cpp lexer.cpp main.cpp
-	$(CXX) $(CXXFLAGS) -o $@ parser.cpp lexer.cpp main.cpp
+babyduck: parser.cpp lexer.cpp main.cpp semantica.cpp cuadruplos.cpp memoria.cpp
+	$(CXX) $(CXXFLAGS) -o $@ parser.cpp lexer.cpp main.cpp semantica.cpp cuadruplos.cpp memoria.cpp
 
 parser.cpp parser.hpp location.hh: parser.y
 	bison -o parser.cpp parser.y

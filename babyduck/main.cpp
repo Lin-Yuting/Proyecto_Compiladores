@@ -1,18 +1,27 @@
-// main.cpp — Punto de entrada del analizador de Baby_Duck
-//
-// Uso:
-//   ./babyduck programa.bd            analiza léxico + sintaxis
-//   ./babyduck --tokens programa.bd   solo muestra la lista de tokens
-//   ./babyduck < programa.bd          también lee de la entrada estándar
+/* ============================================================
+ * main.cpp — Programa principal del compilador de Baby_Duck
+ *
+ *   ./babyduck archivo.bd             análisis léxico, sintáctico y semántico
+ *                                     (si es válido, despliega la fila de cuádruplos)
+ *   ./babyduck --tokens archivo.bd    solo la lista de tokens
+ *   ./babyduck --tablas archivo.bd    además imprime el Directorio de Funciones
+ *                                     y las Tablas de Variables
+ *   ./babyduck --cubo                 imprime el cubo semántico
+ *   ./babyduck --memoria archivo.bd   además imprime las direcciones virtuales,
+ *                                     la tabla de constantes y los recursos (ERA)
+ * ============================================================ */
 
 #include <cstdio>
 #include <cstring>
 #include <iostream>
+
 #include "parser.hpp"
+#include "semantica.hpp"
+#include "cuadruplos.hpp"
 
 extern FILE* yyin;
 
-// Nombre del token como en la lista de la Tarea 0.
+// Nombre del token tal como está en la lista de tokens
 static const char* nombre_token(yy::parser::symbol_kind_type k)
 {
   using S = yy::parser::symbol_kind;
@@ -58,10 +67,18 @@ static int muestra_tokens()
 int main(int argc, char** argv)
 {
   bool solo_tokens = false;
+  bool tablas = false;
+  bool memoria = false;
   const char* archivo = nullptr;
 
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--tokens") == 0) solo_tokens = true;
+    else if (std::strcmp(argv[i], "--tablas") == 0) tablas = true;
+    else if (std::strcmp(argv[i], "--memoria") == 0) memoria = true;
+    else if (std::strcmp(argv[i], "--cubo") == 0) {
+      semantica::CuboSemantico::imprimir(std::cout);
+      return 0;
+    }
     else archivo = argv[i];
   }
 
@@ -72,9 +89,22 @@ int main(int argc, char** argv)
 
   if (solo_tokens) return muestra_tokens();
 
-  yy::parser parser;
-  int resultado = parser.parse();   // 0 = sin errores
-  if (resultado == 0)
-    std::cout << "Programa válido: análisis léxico y sintáctico correctos.\n";
+  semantica::Contexto sem;            // Directorio de Funciones + Tablas de Variables
+  semantica::GeneradorCuadruplos gen(sem);   // Pilas + Fila de cuádruplos
+  yy::parser parser(sem, gen);
+  int resultado = parser.parse();     // 0 = sin errores
+  if (resultado == 0) {
+    std::cout << "Programa válido: análisis léxico, sintáctico y semántico correctos.\n";
+    if (tablas) {
+      std::cout << '\n';
+      sem.dir_func.imprimir(std::cout);
+    }
+    if (memoria) {
+      std::cout << '\n';
+      gen.imprimir_memoria(std::cout);
+    }
+    std::cout << '\n';
+    gen.imprimir(std::cout);          // contenido final de la fila de cuádruplos
+  }
   return resultado;
 }

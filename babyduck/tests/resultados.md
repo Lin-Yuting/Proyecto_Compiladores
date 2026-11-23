@@ -1,6 +1,6 @@
 # Resultados del test plan de BabyDuck
 
-Ejecución: 2026-11-01. **50 de 50 casos pasan** (0 fallan).
+Ejecución: 2026-11-20. **50 de 50 casos pasan** (0 fallan).
 
 ## Resumen
 
@@ -78,7 +78,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_02: Estructura: solo VARS, sin funciones
 
@@ -96,7 +96,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_03: Estructura: solo una función void sin parámetros ni VARS locales
 
@@ -116,7 +116,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_04: Estructura: todos los bloques opcionales (VARS, funciones void/int/float, parámetros, VARS locales)
 
@@ -158,7 +158,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_05: Estructura: varias líneas en VARS y varios ids por línea
 
@@ -177,7 +177,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_06: Estructura: VARS después de las funciones (orden incorrecto)
 
@@ -274,7 +274,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_12: Tipos: variables float con cte.float
 
@@ -293,7 +293,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_13: Tipos: cte.string en print (normal, vacío, con símbolos, varios)
 
@@ -311,7 +311,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_14: Tipos: print mezclando string, int, float y expresiones
 
@@ -330,7 +330,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_15: Constantes: con signo + y - (int y float)
 
@@ -352,7 +352,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_16: Constantes: float sin decimales (3.)
 
@@ -546,7 +546,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_28: Ids: sin "_" (*) con la regex actual es error
 
@@ -663,7 +663,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_35: Estatutos: while con un estatuto y con bloque [ ]
 
@@ -681,7 +681,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_36: Estatutos: read y los tres comparadores > < !=
 
@@ -701,7 +701,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_37: Estatutos: llamada dentro de una expresión, con el ";" de F_CALL más el de la asignación
 
@@ -721,7 +721,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_38: Estatutos: bloques [ ] anidados y paréntesis en expresiones
 
@@ -729,7 +729,7 @@ Programa `tests/test_38.bd`:
 
 ```
 program test_38;
-var num_a : int;
+var num_a : float;
 main {
   num_a = (1 + 2) * (3 - 4) / 5;
   [ print("hello"); [ num_a = ((num_a)); ] ]
@@ -738,7 +738,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_39: Funciones: coma al final de los parámetros (*) tu gramática lo permite
 
@@ -756,7 +756,7 @@ end
 ```
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
-- **Salida de babyduck:** `Programa válido: análisis léxico y sintáctico correctos.`
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_40: Errores: falta ";" al final de una asignación
 
@@ -868,7 +868,7 @@ end
 ```
 
 - **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 3, columna 9: error de sintaxis, se encontró ')', se esperaba id o cte.int o cte.float o cte.string o '+' o '-' o '('`
+- **Salida de babyduck:** `Línea 3, columna 9: error de sintaxis, se encontró ')'`
 
 #### test_47: Errores: read con una constante
 

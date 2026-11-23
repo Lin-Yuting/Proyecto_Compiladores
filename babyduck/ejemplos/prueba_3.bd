@@ -1,0 +1,14 @@
+program prueba_3;
+var num_a : int;
+void muestra_x(val_x : float) [
+  var res_y : float;
+  {
+    res_y = val_x * 2 + num_a;
+    print(res_y);
+  }
+];
+main {
+  num_a = 10;
+  print("listo");
+}
+end

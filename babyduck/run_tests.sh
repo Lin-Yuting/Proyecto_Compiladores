@@ -8,6 +8,7 @@
 #   Aceptado  babyduck termina sin errores
 #   Lexico    el error lo reporta el lexer   ("error léxico")
 #   Sintaxis  el error lo reporta el parser  ("error de sintaxis")
+#   Semantica el error es semántico           ("error semántico")
 # La comparación ignora mayúsculas y acentos ("LEXICO" o "Léxico" también valen).
 #
 # Además escribe tests/resultados.md con el código de cada programa,
@@ -21,6 +22,7 @@ BIN="./babyduck"
 ACEPTADO="Aceptado"
 ERR_LEXICO="Lexico"
 ERR_SINTAXIS="Sintaxis"
+ERR_SEMANTICA="Semantica"
 
 if [ ! -x "$BIN" ]; then echo "No existe $BIN. Corre 'make' primero."; exit 1; fi
 if [ ! -f "$ESPERADOS" ]; then echo "No existe $ESPERADOS."; exit 1; fi
@@ -66,6 +68,7 @@ while IFS= read -r linea || [ -n "$linea" ]; do
   codigo=$?
   if [ $codigo -eq 0 ]; then obtenido="$ACEPTADO"
   elif printf "%s" "$salida" | grep -q "error léxico"; then obtenido="$ERR_LEXICO"
+  elif printf "%s" "$salida" | grep -q "error semántico"; then obtenido="$ERR_SEMANTICA"
   else obtenido="$ERR_SINTAXIS"
   fi
 

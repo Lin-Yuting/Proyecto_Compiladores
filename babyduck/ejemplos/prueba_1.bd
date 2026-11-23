@@ -1,0 +1,9 @@
+program prueba_1;
+var num_a, num_b, num_c : int;
+    val_x : float;
+main {
+  num_a = 5;
+  num_b = num_a + 3 * 2;
+  val_x = (num_a + num_b) * 2.5 - num_c / 4;
+}
+end
