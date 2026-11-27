@@ -1,0 +1,12 @@
+# vm_XX | qué prueba
+vm_01 | Expresiones: precedencia, paréntesis, menos unario, división int/int = float, relacionales (bool)
+vm_02 | Estatutos: if/else dentro de while (GOTOF, GOTO)
+vm_03 | Funciones: int con parámetros y valor de retorno, void con parámetro float (int -> float)
+vm_04 | Recursión: factorial del 1 al 6, llamada dentro de print
+vm_05 | Lectura: read de un int (entrada 10) y ciclo de Fibonacci
+vm_06 | Funciones void: parámetros float/int, variable local y global modificada dentro de la función
+vm_07 | Recursión doble: fib(10), dos llamadas en la misma expresión
+vm_08 | Error de ejecución: división entre cero
+vm_09 | Error de ejecución: read recibe un dato que no es int
+vm_10 | Llamadas anidadas: llamada como argumento de otra llamada y fondo falso (2 * f(...))
+vm_11 | Error de ejecución: recursión sin fin (desbordamiento de la pila de ejecución)

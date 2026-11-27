@@ -9,15 +9,24 @@
  *   ./babyduck --cubo                 imprime el cubo semántico
  *   ./babyduck --memoria archivo.bd   además imprime las direcciones virtuales,
  *                                     la tabla de constantes y los recursos (ERA)
+ *
+ * Al terminar una compilación correcta se escribe el archivo OBJ
+ * (archivo.bd -> archivo.obj) con lo que necesita la máquina virtual:
+ * funciones (inicio, recursos del ERA, parámetros, dir_retorno),
+ * constantes y cuádruplos. Se ejecuta aparte:  ./babyduck_vm archivo.obj
+ *   ./babyduck --obj otro.obj archivo.bd   escribe el OBJ con otro nombre
  * ============================================================ */
 
 #include <cstdio>
 #include <cstring>
+#include <fstream>
 #include <iostream>
+#include <string>
 
 #include "parser.hpp"
 #include "semantica.hpp"
 #include "cuadruplos.hpp"
+#include "objeto.hpp"
 
 extern FILE* yyin;
 
@@ -64,17 +73,29 @@ static int muestra_tokens()
   return 0;
 }
 
+// programa.bd -> programa.obj  (sin archivo de entrada: programa.obj)
+static std::string nombre_obj_de(const char* fuente)
+{
+  if (!fuente) return "programa.obj";
+  std::string n = fuente;
+  std::size_t punto = n.rfind('.');
+  if (punto != std::string::npos && n.find('/', punto) == std::string::npos) n.erase(punto);
+  return n + ".obj";
+}
+
 int main(int argc, char** argv)
 {
   bool solo_tokens = false;
   bool tablas = false;
   bool memoria = false;
+  const char* archivo_obj = nullptr;
   const char* archivo = nullptr;
 
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--tokens") == 0) solo_tokens = true;
     else if (std::strcmp(argv[i], "--tablas") == 0) tablas = true;
     else if (std::strcmp(argv[i], "--memoria") == 0) memoria = true;
+    else if (std::strcmp(argv[i], "--obj") == 0 && i + 1 < argc) archivo_obj = argv[++i];
     else if (std::strcmp(argv[i], "--cubo") == 0) {
       semantica::CuboSemantico::imprimir(std::cout);
       return 0;
@@ -105,6 +126,13 @@ int main(int argc, char** argv)
     }
     std::cout << '\n';
     gen.imprimir(std::cout);          // contenido final de la fila de cuádruplos
+
+    // Fin de la compilación: se escribe el OBJ para la máquina virtual
+    std::string nombre_obj = archivo_obj ? archivo_obj : nombre_obj_de(archivo);
+    std::ofstream salida(nombre_obj);
+    if (!salida) { std::perror(nombre_obj.c_str()); return 1; }
+    semantica::escribir_objeto(salida, semantica::construir_objeto(sem, gen));
+    std::cout << "\nOBJ escrito en " << nombre_obj << '\n';
   }
   return resultado;
 }

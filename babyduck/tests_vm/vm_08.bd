@@ -1,0 +1,10 @@
+program vm_08;
+var num_a : int;
+    val_x : float;
+main {
+  num_a = 0;
+  print("antes");
+  val_x = 10 / num_a;
+  print("despues");
+}
+end

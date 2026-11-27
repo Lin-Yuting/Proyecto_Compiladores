@@ -1,0 +1,17 @@
+program vm_10;
+var res_a : int;
+int doble_n(val_n : int) [
+  {
+    doble_n = val_n * 2;
+  }
+];
+int suma_ab(val_a : int, val_b : int) [
+  {
+    suma_ab = val_a + doble_n(val_b);;
+  }
+];
+main {
+  res_a = 2 * suma_ab(doble_n(1 + 2);, 4);;
+  print(res_a);
+}
+end

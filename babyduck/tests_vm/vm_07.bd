@@ -1,0 +1,12 @@
+program vm_07;
+var res_r : int;
+int fib_n(val_n : int) [
+  {
+    if (val_n < 2) fib_n = val_n; else fib_n = fib_n(val_n - 1); + fib_n(val_n - 2); ; ;
+  }
+];
+main {
+  res_r = fib_n(10);;
+  print(res_r);
+}
+end

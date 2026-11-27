@@ -1,0 +1,10 @@
+program vm_11;
+void sin_fin(val_n : int) [
+  {
+    sin_fin(val_n + 1);
+  }
+];
+main {
+  sin_fin(1);
+}
+end

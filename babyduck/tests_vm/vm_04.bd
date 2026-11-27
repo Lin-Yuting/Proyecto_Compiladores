@@ -1,0 +1,15 @@
+program vm_04;
+var num_i : int;
+int fact_n(val_n : int) [
+  {
+    if (val_n < 2) fact_n = 1; else fact_n = val_n * fact_n(val_n - 1); ; ;
+  }
+];
+main {
+  num_i = 1;
+  while (num_i < 7) do [
+    print(fact_n(num_i););
+    num_i = num_i + 1;
+  ] ;
+}
+end

@@ -1,0 +1,17 @@
+program vm_06;
+var tot_x : float;
+void suma_x(val_p : float, val_q : int) [
+  var par_y : float;
+  {
+    par_y = val_p * val_q;
+    tot_x = tot_x + par_y;
+    print("parcial", par_y);
+  }
+];
+main {
+  tot_x = 0;
+  suma_x(1.75, 2);
+  suma_x(3.5, 2);
+  print("total", tot_x);
+}
+end

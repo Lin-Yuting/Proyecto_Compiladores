@@ -1,17 +1,4 @@
-# Resultado esperado de cada programa de prueba (tests/test_XX.bd)
-#
-#   <programa> | <ESPERADO> | <qué prueba>
-#
-# ESPERADO:
-#   Aceptado  el programa es válido
-#   Lexico    lo debe rechazar el analizador léxico (lexer)
-#   Sintaxis  lo debe rechazar el analizador sintáctico (parser)
-#
-# Para cambiar un programa, edita su archivo tests/test_XX.bd.
-# Para cambiar lo que esperas, edita la segunda columna aquí.
-# Para agregar un caso, crea tests/test_51.bd y agrega su línea aquí.
-# Las líneas "## ..." son títulos de grupo; las que empiezan con "#" se ignoran.
-# (*) = depende de una decisión pendiente, ver TESTPLAN.md.
+# test_XX | ESPERADO | qué prueba
 
 ## A. Estructura y bloques opcionales
 test_01 | Aceptado | Estructura: programa mínimo, sin VARS ni funciones
@@ -31,24 +18,24 @@ test_12 | Aceptado | Tipos: variables float con cte.float
 test_13 | Aceptado | Tipos: cte.string en print (normal, vacío, con símbolos, varios)
 test_14 | Aceptado | Tipos: print mezclando string, int, float y expresiones
 test_15 | Aceptado | Constantes: con signo + y - (int y float)
-test_16 | Lexico   | Constantes: float sin decimales (3.)
-test_17 | Lexico   | Constantes: float sin parte entera (.5)
-test_18 | Lexico   | Constantes: float con dos puntos (3.14.15)
+test_16 | Lexico | Constantes: float sin decimales (3.)
+test_17 | Lexico | Constantes: float sin parte entera (.5)
+test_18 | Lexico | Constantes: float con dos puntos (3.14.15)
 test_19 | Sintaxis | Constantes: separador de miles (1,000)
 test_20 | Sintaxis | Constantes: doble signo (--5)
 test_21 | Sintaxis | Constantes: signo antes de paréntesis -(5), la gramática solo permite signo antes de id o cte
-test_22 | Lexico   | String: sin comilla de cierre
-test_23 | Lexico   | String: con comillas simples
-test_24 | Lexico   | String: partido en dos líneas
+test_22 | Lexico | String: sin comilla de cierre
+test_23 | Lexico | String: con comillas simples
+test_24 | Lexico | String: partido en dos líneas
 test_25 | Sintaxis | String: asignar cte.string a una variable (solo se permite en print)
-test_26 | Lexico   | Tipos: tipo string en VARS, no existe (*) con id sin "_" sería Sintaxis
+test_26 | Lexico | Tipos: tipo string en VARS, no existe (*) con id sin "_" sería Sintaxis
 
 ## C. Identificadores
 test_27 | Aceptado | Ids: válidos con un "_", mayúsculas, dígitos y prefijo de palabra reservada
-test_28 | Lexico   | Ids: sin "_" (*) con la regex actual es error
-test_29 | Lexico   | Ids: con dos "_" (*) con la regex actual es error
-test_30 | Lexico   | Ids: empieza con "_"
-test_31 | Lexico   | Ids: termina con "_"
+test_28 | Lexico | Ids: sin "_" (*) con la regex actual es error
+test_29 | Lexico | Ids: con dos "_" (*) con la regex actual es error
+test_30 | Lexico | Ids: empieza con "_"
+test_31 | Lexico | Ids: termina con "_"
 test_32 | Sintaxis | Ids: empieza con dígito (1_abc)
 test_33 | Sintaxis | Ids: palabra reservada como id
 
@@ -62,7 +49,7 @@ test_39 | Aceptado | Funciones: coma al final de los parámetros (*) tu gramáti
 test_40 | Sintaxis | Errores: falta ";" al final de una asignación
 test_41 | Sintaxis | Errores: operador == no existe
 test_42 | Sintaxis | Errores: operador >= no existe
-test_43 | Lexico   | Errores: "!" solo, sin "="
+test_43 | Lexico | Errores: "!" solo, sin "="
 test_44 | Sintaxis | Errores: comparación encadenada (a > b > c)
 test_45 | Sintaxis | Errores: while sin do
 test_46 | Sintaxis | Errores: print vacío

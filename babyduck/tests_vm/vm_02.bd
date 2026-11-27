@@ -1,0 +1,11 @@
+program vm_02;
+var num_a, num_b : int;
+main {
+  num_a = 0;
+  num_b = 10;
+  while (num_a < num_b) do [
+    if (num_a != 5) print(num_a); else print("cinco"); ;
+    num_a = num_a + 1;
+  ] ;
+}
+end

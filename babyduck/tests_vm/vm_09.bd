@@ -1,7 +1,7 @@
-program mi_prog;
+program vm_09;
 var num_a : int;
 main {
-  num_a = 5
+  read(num_a);
   print(num_a);
 }
 end

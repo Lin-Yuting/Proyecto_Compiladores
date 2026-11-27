@@ -1,0 +1,16 @@
+program vm_05;
+var cnt_n, num_i, ant_a, act_b, sig_c : int;
+main {
+  read(cnt_n);
+  num_i = 0;
+  ant_a = 0;
+  act_b = 1;
+  while (num_i < cnt_n) do [
+    print(ant_a);
+    sig_c = ant_a + act_b;
+    ant_a = act_b;
+    act_b = sig_c;
+    num_i = num_i + 1;
+  ] ;
+}
+end
