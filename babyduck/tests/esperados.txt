@@ -57,3 +57,6 @@ test_47 | Sintaxis | Errores: read con una constante
 test_48 | Sintaxis | Errores: llamada con coma al final de los argumentos
 test_49 | Sintaxis | Errores: llamada dentro de expresión sin el ";" extra (*) así lo pide el diagrama de F_CALL
 test_50 | Sintaxis | Errores: comentarios con // no existen en el lenguaje
+
+## Prueba completa
+test_fibonacci | Aceptado | Fibonacci: read, while, if/else y función recursiva

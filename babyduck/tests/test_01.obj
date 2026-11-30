@@ -1,0 +1,15 @@
+BABYDUCK-OBJ 1
+# nombre inicio var_int var_float temp_int temp_float temp_bool dir_retorno n_params parametros...
+FUNCIONES 1
+test_01 0 0 0 0 0 0 -1 0
+# direccion tipo valor
+CONSTANTES 1
+10000 string "hello"
+# codigo izq der res
+# codigos: 0 +  1 -  2 *  3 /  4 >  5 <  6 !=  7 =  8 NEG  9 PRINT  10 READ
+#          12 GOTO  13 GOTOF  14 ERA  15 PARAM  16 GOSUB  17 ENDFUNC  18 END
+CUADRUPLOS 3
+12 -1 -1 2   # 1 GOTO
+9 -1 -1 10000   # 2 PRINT
+18 -1 -1 -1   # 3 END
+FIN
