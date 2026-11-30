@@ -43,7 +43,8 @@ Objeto construir_objeto(const Contexto& sem, const GeneradorCuadruplos& gen)
 
   obj.constantes = sem.mem.constantes();
 
-  /* ERA y GOSUB llevan el nombre de la función; en el OBJ, su índice. */
+  /* ERA y GOSUB llevan el nombre de la función; en el OBJ, su índice.
+     RETURN ya trae direcciones (valor y dir_retorno): no cambia. */
   obj.cuadruplos = gen.fila();
   for (Cuadruplo& q : obj.cuadruplos) {
     if (q.op == OpCuadruplo::Era) q.res = indice.at(q.nres);
@@ -75,7 +76,7 @@ void escribir_objeto(std::ostream& os, const Objeto& obj)
 
   os << "# codigo izq der res\n"
      << "# codigos: 0 +  1 -  2 *  3 /  4 >  5 <  6 !=  7 =  8 NEG  9 PRINT  10 READ\n"
-     << "#          12 GOTO  13 GOTOF  14 ERA  15 PARAM  16 GOSUB  17 ENDFUNC  18 END\n"
+     << "#          12 GOTO  13 GOTOF  14 ERA  15 PARAM  16 GOSUB  17 ENDFUNC  18 END  19 RETURN\n"
      << "CUADRUPLOS " << obj.cuadruplos.size() << '\n';
   for (std::size_t i = 0; i < obj.cuadruplos.size(); ++i) {
     const Cuadruplo& q = obj.cuadruplos[i];

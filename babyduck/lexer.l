@@ -2,7 +2,8 @@
  * lexer.l — Analizador léxico de Baby_Duck (Flex, compilado como C++)
  *
  * Usa las expresiones regulares y la lista de tokens de la Tarea 0:
- *   17 palabras reservadas / id / constantes, 8 operadores, 9 delimitadores
+ *   18 palabras reservadas / id / constantes, 8 operadores, 9 delimitadores
+ *   (return se agregó en la entrega del return)
  *
  * Generar:  flex -o lexer.cpp lexer.l
  * ============================================================ */
@@ -21,11 +22,10 @@
 DIGITO      [0-9]
 LETRA       [A-Za-z]
 
-/* id → [A..Z,a..z][A..Z,a..z,0..9]* [_] [A..Z,a..z,0..9]+
-   Tal como está, exige exactamente un "_" (num_1 sí, num no).
-   Si querías el "_" opcional, cambia la línea por:
-   ID       {LETRA}({LETRA}|{DIGITO})*(_({LETRA}|{DIGITO})+)*          */
-ID          {LETRA}({LETRA}|{DIGITO})*_({LETRA}|{DIGITO})+
+/* id → [A..Z,a..z][A..Z,a..z,0..9]* ( [_] [A..Z,a..z,0..9]+ )*
+   El "_" es opcional, pero cada "_" debe ir seguido de al menos una letra
+   o dígito: num, num_1 y a_b_c sí; num_, a__b y _abc no. */
+ID          {LETRA}({LETRA}|{DIGITO})*(_({LETRA}|{DIGITO})+)*
 
 CTE_INT     {DIGITO}+
 CTE_FLOAT   {DIGITO}+\.{DIGITO}+
@@ -43,7 +43,7 @@ CTE_STRING  \"[^\"\n]*\"
 \n+             { loc.lines(yyleng); loc.step(); }
 
  /* ---------- 2. Tokens: palabras reservadas ---------- */
- /* Van ANTES de {ID}: con lexemas de la misma longitud, gana la regla de más arriba. */
+ /* Las palabras reservadas siempre van ANTES de {ID}: ya que en lexemas de la misma longitud, gana la regla de más arriba. */
 "program"       { return yy::parser::make_PROGRAM(loc); }
 "main"          { return yy::parser::make_MAIN(loc); }
 "end"           { return yy::parser::make_END(loc); }
@@ -57,6 +57,7 @@ CTE_STRING  \"[^\"\n]*\"
 "print"         { return yy::parser::make_PRINT(loc); }
 "read"          { return yy::parser::make_READ(loc); }
 "void"          { return yy::parser::make_VOID(loc); }
+"return"        { return yy::parser::make_RETURN(loc); }   
 
  /* ---------- 2. Tokens: operadores ---------- */
 "="             { return yy::parser::make_ASSIGNEQUAL(loc); }
@@ -86,13 +87,12 @@ CTE_STRING  \"[^\"\n]*\"
 {ID}            { return yy::parser::make_ID(yytext, loc); }
 
  /* ---------- Errores léxicos ---------- */
- /* Una palabra que no es reservada ni cumple la regex de id (ej. "contador") se reporta completa. */
-{LETRA}({LETRA}|{DIGITO}|_)*  { throw yy::parser::syntax_error(loc,
-                    std::string("error léxico: '") + yytext + "' no cumple la expresión regular de id"); }
+ /* Una palabra que no es reservada ni cumple la regex de id (ej. "num_" o "a__b") se reporta incompleta. */
+{LETRA}({LETRA}|{DIGITO}|_)*  { throw yy::parser::syntax_error(loc, std::string("error léxico: '") + yytext + "' no cumple la expresión regular de id"); }
 \"[^\"\n]*      { throw yy::parser::syntax_error(loc, "error léxico: string sin cerrar"); }
-.               { throw yy::parser::syntax_error(loc,
-                    std::string("error léxico: carácter inválido '") + yytext + "'"); }
+.               { throw yy::parser::syntax_error(loc, std::string("error léxico: carácter inválido '") + yytext + "'"); }
 
+ /* ---------- Fin del archivo: avisa al parser ---------- */
 <<EOF>>         { return yy::parser::make_YYEOF(loc); }
 
 %%

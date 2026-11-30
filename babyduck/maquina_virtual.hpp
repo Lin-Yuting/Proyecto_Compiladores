@@ -17,8 +17,8 @@
  *   activa_      3000–7999   locales y temporales de la función que corre
  *   nuevas_      pila de memorias creadas por ERA (esperan su GOSUB)
  *   dormidas_    pila de ejecución: memorias dormidas por un GOSUB,
- *                cada una con su cuádruplo de regreso; ENDFUNC despierta
- *                la del tope
+ *                cada una con su cuádruplo de regreso; ENDFUNC y RETURN
+ *                despiertan la del tope
  * ============================================================ */
 
 #pragma once
@@ -38,7 +38,8 @@ namespace vm {
 /* Código de operación: el número es el que viene en el OBJ. */
 enum Codigo {
   SUMA = 0, RESTA, MULT, DIV, MAYOR, MENOR, DIFERENTE, ASIGNA,
-  NEG, PRINT, READ, FONDO_FALSO, GOTO, GOTOF, ERA, PARAM, GOSUB, ENDFUNC, END
+  NEG, PRINT, READ, FONDO_FALSO, GOTO, GOTOF, ERA, PARAM, GOSUB, ENDFUNC, END,
+  RETURN        /* 19: copia el valor a dir_retorno y sale de la función */
 };
 
 struct Cuadruplo {
@@ -96,7 +97,7 @@ struct MemoriaNueva {
   int funcion;                  /* índice en Programa::funciones */
 };
 
-/* Memoria que se durmió en un GOSUB. ENDFUNC la despierta. */
+/* Memoria que se durmió en un GOSUB. ENDFUNC o RETURN la despierta. */
 struct MemoriaDormida {
   Memoria memoria;              /* locales y temporales de quien llamó */
   int funcion;
@@ -114,7 +115,7 @@ class MaquinaVirtual {
 public:
   static constexpr int MAX_LLAMADAS = 10000;   /* tamaño máximo de la pila de ejecución */
 
-  /* traza: si no es nulo, ahí se escribe cada ERA, PARAM, GOSUB y ENDFUNC. */
+  /* traza: si no es nulo, ahí se escribe cada ERA, PARAM, GOSUB, RETURN y ENDFUNC. */
   MaquinaVirtual(const Programa& prog, std::istream& entrada, std::ostream& salida,
                  std::ostream* traza = nullptr);
 
@@ -126,6 +127,10 @@ private:
   Memoria crear_memoria(const Recursos& locales, const Recursos& temporales) const;
   Valor& celda(int dir, Memoria& local);          /* dirección -> su valor */
   Valor& celda(int dir) { return celda(dir, activa_); }
+
+  /* ENDFUNC y RETURN: libera la memoria activa, despierta la del tope de
+     dormidas_ y regresa el cuádruplo al que hay que volver. */
+  int salir_de_funcion(const char* codigo);
 
   /* ---- Operaciones ---- */
   double numero(const Valor& v) const;

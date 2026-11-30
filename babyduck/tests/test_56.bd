@@ -1,0 +1,10 @@
+program test_56;
+int mitad_n(val_n : int) [
+  {
+    return val_n / 2;
+  }
+];
+main {
+  print(mitad_n(4););
+}
+end

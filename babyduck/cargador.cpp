@@ -91,13 +91,13 @@ Programa cargar_obj(std::istream& is)
     prog.constantes.push_back(c);
   }
 
-  /* Cuádruplos */
+  /* Cuádruplos (los códigos válidos van de 0 a 19, RETURN) */
   n = encabezado(is, "CUADRUPLOS");
   for (std::size_t i = 0; i < n; ++i) {
     if (!siguiente_linea(is, linea)) throw std::runtime_error("OBJ incompleto en CUADRUPLOS");
     std::istringstream ss(linea);
     Cuadruplo q;
-    if (!(ss >> q.op >> q.izq >> q.der >> q.res) || q.op < SUMA || q.op > END)
+    if (!(ss >> q.op >> q.izq >> q.der >> q.res) || q.op < SUMA || q.op > RETURN)
       throw std::runtime_error("OBJ inválido en el cuádruplo " + std::to_string(i + 1));
     prog.cuadruplos.push_back(q);
   }

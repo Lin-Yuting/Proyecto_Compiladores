@@ -8,7 +8,7 @@
  *   PLlamadas función que se está llamando y cuántos argumentos lleva
  *   Fila      cuádruplos en el orden en que se generan
  *
- * Los métodos npX_... son los puntos neurálgicos NP9–NP41.
+ * Los métodos npX_... son los puntos neurálgicos NP9–NP42.
  * Usa el Contexto semántico para buscar variables, funciones y direcciones.
  * ============================================================ */
 
@@ -25,10 +25,12 @@
 namespace semantica {
 
 /* Operadores de los cuádruplos. Los 8 primeros son los mismos del cubo
-   (semantica::Operador, en el mismo orden). FondoFalso solo va en POper. */
+   (semantica::Operador, en el mismo orden). FondoFalso solo va en POper.
+   El número de cada uno es su código en el OBJ (Return = 19). */
 enum class OpCuadruplo { Suma, Resta, Mult, Div, Mayor, Menor, Diferente, Asigna,
                          Neg, Print, Read, FondoFalso,
-                         Goto, GotoF, Era, Param, Gosub, EndFunc, End };
+                         Goto, GotoF, Era, Param, Gosub, EndFunc, End,
+                         Return };
 
 OpCuadruplo a_cuadruplo(Operador op);   /* + - * / > < != =  del cubo a cuádruplo */
 Operador a_cubo(OpCuadruplo op);        /* solo para los 8 primeros               */
@@ -76,7 +78,7 @@ public:
   void np27_inicio_main();                                     /* rellena GOTO main     */
   void np28_fin_programa();                                    /* genera END            */
   void np29_inicio_cuerpo();                                   /* inicio de la función  */
-  void np30_endfunc();                                         /* genera ENDFUNC        */
+  void np30_endfunc();                                         /* valida return; ENDFUNC */
 
   /* ---------- Condicionales y ciclos (NP31–NP36) ---------- */
   void np31_gotof_if(Pos p);                                   /* if ( exp ) : GOTOF    */
@@ -92,6 +94,9 @@ public:
   void np39_parametro(Pos p);                                  /* argumento : PARAM     */
   void np40_fin_llamada();                                     /* ) : genera GOSUB      */
   void np41_resultado_llamada(Pos p);                          /* valor de retorno      */
+
+  /* ---------- Return (NP42) ---------- */
+  void np42_return(Pos p);                                     /* return EXP : RETURN   */
 
   const std::vector<Cuadruplo>& fila() const { return fila_; }
   bool pilas_vacias() const;

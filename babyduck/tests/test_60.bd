@@ -1,0 +1,10 @@
+program test_60;
+int uno_n() [
+  {
+    return 1
+  }
+];
+main {
+  print(uno_n(););
+}
+end

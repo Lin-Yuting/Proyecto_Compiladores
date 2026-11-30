@@ -12,6 +12,7 @@ void say_hello(veces_n : int) [
 int suma_ab(val_a : int, val_b : int) [
   {
     print("hello", val_a + val_b);
+    return val_a + val_b;
   }
 ];
 float mitad_x(val_x : float) [
@@ -19,6 +20,7 @@ float mitad_x(val_x : float) [
   {
     res_x = val_x / 2.0;
     print("hello", res_x);
+    return res_x;
   }
 ];
 main {

@@ -1,0 +1,18 @@
+program test_53;
+var val_x : float;
+float busca_x(lim_n : int) [
+  var cont_i : int;
+  {
+    cont_i = 0;
+    while (cont_i < lim_n) do [
+      if (cont_i > 2) return cont_i * 1.5; ;
+      cont_i = cont_i + 1;
+    ] ;
+    return 0;
+  }
+];
+main {
+  val_x = busca_x(10);;
+  print(val_x);
+}
+end

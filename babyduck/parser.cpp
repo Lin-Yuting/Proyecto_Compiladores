@@ -35,7 +35,7 @@
 // private implementation details that can be changed or removed.
 
 // "%code top" blocks.
-#line 27 "parser.y"
+#line 28 "parser.y"
 
   /* El código que genera Bison declara yynerrs_ y no lo usa;
      clang (macOS) lo marca como advertencia. Se silencia solo aquí. */
@@ -50,7 +50,7 @@
 
 
 // Unqualified %code blocks.
-#line 54 "parser.y"
+#line 55 "parser.y"
 
   #include <iostream>
 
@@ -662,340 +662,346 @@ namespace yy {
           switch (yyn)
             {
   case 2: // $@1: %empty
-#line 119 "parser.y"
+#line 121 "parser.y"
                                   { NP(sem.np1_inicio_programa(yystack_[0].value.as < std::string > (), pos(yystack_[0].location)))
                                     NP(gen.np26_goto_main()) }
 #line 669 "parser.cpp"
     break;
 
   case 3: // $@2: %empty
-#line 122 "parser.y"
+#line 124 "parser.y"
                                   { NP(gen.np27_inicio_main()) }
 #line 675 "parser.cpp"
     break;
 
   case 4: // programa: "program" "id" $@1 ";" dec_var dec_funcs "main" $@2 body "end"
-#line 124 "parser.y"
+#line 126 "parser.y"
                                   { NP(gen.np28_fin_programa())
                                     NP(sem.np8_fin_programa()) }
 #line 682 "parser.cpp"
     break;
 
   case 8: // $@3: %empty
-#line 139 "parser.y"
+#line 141 "parser.y"
                                   { NP(sem.np3_alta_variables(yystack_[0].value.as < semantica::Tipo > ())) }
 #line 688 "parser.cpp"
     break;
 
   case 12: // $@4: %empty
-#line 149 "parser.y"
+#line 151 "parser.y"
                                   { NP(sem.np2_id_pendiente(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
 #line 694 "parser.cpp"
     break;
 
   case 15: // $@5: %empty
-#line 155 "parser.y"
+#line 157 "parser.y"
                                   { NP(sem.np2_id_pendiente(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
 #line 700 "parser.cpp"
     break;
 
   case 17: // type: "int"
-#line 160 "parser.y"
+#line 162 "parser.y"
                                   { yylhs.value.as < semantica::Tipo > () = semantica::Tipo::Int; }
 #line 706 "parser.cpp"
     break;
 
   case 18: // type: "float"
-#line 161 "parser.y"
+#line 163 "parser.y"
                                   { yylhs.value.as < semantica::Tipo > () = semantica::Tipo::Float; }
 #line 712 "parser.cpp"
     break;
 
   case 21: // $@6: %empty
-#line 171 "parser.y"
+#line 173 "parser.y"
                                   { NP(sem.np4_tipo_retorno(semantica::Tipo::Void)) }
 #line 718 "parser.cpp"
     break;
 
   case 23: // $@7: %empty
-#line 173 "parser.y"
+#line 175 "parser.y"
                                   { NP(sem.np4_tipo_retorno(yystack_[0].value.as < semantica::Tipo > ())) }
 #line 724 "parser.cpp"
     break;
 
   case 25: // $@8: %empty
-#line 178 "parser.y"
+#line 180 "parser.y"
                                   { NP(sem.np5_inicio_funcion(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
 #line 730 "parser.cpp"
     break;
 
   case 26: // $@9: %empty
-#line 180 "parser.y"
+#line 182 "parser.y"
                                   { NP(gen.np29_inicio_cuerpo()) }
 #line 736 "parser.cpp"
     break;
 
   case 27: // $@10: %empty
-#line 182 "parser.y"
+#line 184 "parser.y"
                                   { NP(gen.np30_endfunc()) }
 #line 742 "parser.cpp"
     break;
 
   case 28: // $@11: %empty
-#line 183 "parser.y"
+#line 185 "parser.y"
                                   { NP(sem.np7_fin_funcion()) }
 #line 748 "parser.cpp"
     break;
 
   case 31: // $@12: %empty
-#line 189 "parser.y"
+#line 191 "parser.y"
                                   { NP(sem.np6_alta_parametro(yystack_[2].value.as < std::string > (), yystack_[0].value.as < semantica::Tipo > (), pos(yystack_[2].location))) }
 #line 754 "parser.cpp"
     break;
 
-  case 44: // $@13: %empty
-#line 218 "parser.y"
+  case 45: // $@13: %empty
+#line 221 "parser.y"
                                   { NP(gen.np20_id_estatuto(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
 #line 760 "parser.cpp"
     break;
 
-  case 46: // $@14: %empty
-#line 223 "parser.y"
+  case 47: // $@14: %empty
+#line 226 "parser.y"
                                   { NP(gen.np21_asignacion()) }
 #line 766 "parser.cpp"
     break;
 
-  case 47: // $@15: %empty
-#line 224 "parser.y"
+  case 48: // $@15: %empty
+#line 227 "parser.y"
                                   { NP(gen.np22_fin_asignacion()) }
 #line 772 "parser.cpp"
     break;
 
-  case 49: // $@16: %empty
-#line 226 "parser.y"
+  case 50: // $@16: %empty
+#line 229 "parser.y"
                                   { NP(gen.np38_inicio_llamada()) }
 #line 778 "parser.cpp"
     break;
 
-  case 50: // $@17: %empty
-#line 228 "parser.y"
+  case 51: // $@17: %empty
+#line 231 "parser.y"
                                   { NP(gen.np40_fin_llamada()) }
 #line 784 "parser.cpp"
     break;
 
-  case 52: // $@18: %empty
-#line 234 "parser.y"
+  case 53: // $@18: %empty
+#line 237 "parser.y"
                                   { NP(gen.np31_gotof_if(pos(yystack_[1].location))) }
 #line 790 "parser.cpp"
     break;
 
-  case 53: // $@19: %empty
-#line 235 "parser.y"
+  case 54: // $@19: %empty
+#line 238 "parser.y"
                                   { NP(gen.np33_fin_if()) }
 #line 796 "parser.cpp"
     break;
 
-  case 56: // $@20: %empty
-#line 241 "parser.y"
+  case 57: // $@20: %empty
+#line 244 "parser.y"
                                   { NP(gen.np32_else()) }
 #line 802 "parser.cpp"
     break;
 
-  case 58: // $@21: %empty
-#line 246 "parser.y"
+  case 59: // $@21: %empty
+#line 249 "parser.y"
                                   { NP(gen.np34_inicio_while()) }
 #line 808 "parser.cpp"
     break;
 
-  case 59: // $@22: %empty
-#line 248 "parser.y"
+  case 60: // $@22: %empty
+#line 251 "parser.y"
                                   { NP(gen.np35_gotof_while(pos(yystack_[1].location))) }
 #line 814 "parser.cpp"
     break;
 
-  case 60: // $@23: %empty
-#line 249 "parser.y"
+  case 61: // $@23: %empty
+#line 252 "parser.y"
                                   { NP(gen.np36_fin_while()) }
 #line 820 "parser.cpp"
     break;
 
-  case 64: // $@24: %empty
+  case 63: // $@24: %empty
 #line 260 "parser.y"
-                                  { NP(gen.np39_parametro(pos(yystack_[0].location))) }
+                                  { NP(gen.np42_return(pos(yystack_[1].location))) }
 #line 826 "parser.cpp"
     break;
 
-  case 70: // print_item: expresion
-#line 278 "parser.y"
-                                  { NP(gen.np23_print_expresion()) }
+  case 67: // $@25: %empty
+#line 271 "parser.y"
+                                  { NP(gen.np39_parametro(pos(yystack_[0].location))) }
 #line 832 "parser.cpp"
     break;
 
-  case 71: // print_item: "cte.string"
-#line 279 "parser.y"
-                                  { NP(gen.np24_print_letrero(yystack_[0].value.as < std::string > ())) }
+  case 73: // print_item: expresion
+#line 289 "parser.y"
+                                  { NP(gen.np23_print_expresion()) }
 #line 838 "parser.cpp"
     break;
 
-  case 74: // $@25: %empty
-#line 288 "parser.y"
-                                  { NP(gen.np25_read(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
+  case 74: // print_item: "cte.string"
+#line 290 "parser.y"
+                                  { NP(gen.np24_print_letrero(yystack_[0].value.as < std::string > ())) }
 #line 844 "parser.cpp"
     break;
 
-  case 78: // $@26: %empty
+  case 77: // $@26: %empty
 #line 299 "parser.y"
-                                  { NP(gen.np16_relacional(yystack_[0].value.as < semantica::Operador > ())) }
+                                  { NP(gen.np25_read(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
 #line 850 "parser.cpp"
     break;
 
-  case 79: // compare_exp: compare_operator $@26 exp
-#line 300 "parser.y"
-                                  { NP(gen.np17_fin_relacional(pos(yystack_[0].location))) }
+  case 81: // $@27: %empty
+#line 310 "parser.y"
+                                  { NP(gen.np16_relacional(yystack_[0].value.as < semantica::Operador > ())) }
 #line 856 "parser.cpp"
     break;
 
-  case 80: // compare_operator: ">"
-#line 304 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Mayor; }
+  case 82: // compare_exp: compare_operator $@27 exp
+#line 311 "parser.y"
+                                  { NP(gen.np17_fin_relacional(pos(yystack_[0].location))) }
 #line 862 "parser.cpp"
     break;
 
-  case 81: // compare_operator: "<"
-#line 305 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Menor; }
+  case 83: // compare_operator: ">"
+#line 315 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Mayor; }
 #line 868 "parser.cpp"
     break;
 
-  case 82: // compare_operator: "!="
-#line 306 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Diferente; }
+  case 84: // compare_operator: "<"
+#line 316 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Menor; }
 #line 874 "parser.cpp"
     break;
 
-  case 83: // $@27: %empty
-#line 310 "parser.y"
-                                  { NP(gen.np15_fin_termino(pos(yystack_[0].location))) }
+  case 85: // compare_operator: "!="
+#line 317 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Diferente; }
 #line 880 "parser.cpp"
     break;
 
   case 86: // $@28: %empty
-#line 316 "parser.y"
-                                  { NP(gen.np12_suma_resta(yystack_[0].value.as < semantica::Operador > ())) }
+#line 321 "parser.y"
+                                  { NP(gen.np15_fin_termino(pos(yystack_[0].location))) }
 #line 886 "parser.cpp"
     break;
 
-  case 88: // sum_sub_operator: "+"
-#line 321 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Suma; }
+  case 89: // $@29: %empty
+#line 327 "parser.y"
+                                  { NP(gen.np12_suma_resta(yystack_[0].value.as < semantica::Operador > ())) }
 #line 892 "parser.cpp"
     break;
 
-  case 89: // sum_sub_operator: "-"
-#line 322 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Resta; }
+  case 91: // sum_sub_operator: "+"
+#line 332 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Suma; }
 #line 898 "parser.cpp"
     break;
 
-  case 90: // $@29: %empty
-#line 326 "parser.y"
-                                  { NP(gen.np14_fin_factor(pos(yystack_[0].location))) }
+  case 92: // sum_sub_operator: "-"
+#line 333 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Resta; }
 #line 904 "parser.cpp"
     break;
 
   case 93: // $@30: %empty
-#line 332 "parser.y"
-                                  { NP(gen.np13_mult_div(yystack_[0].value.as < semantica::Operador > ())) }
+#line 337 "parser.y"
+                                  { NP(gen.np14_fin_factor(pos(yystack_[0].location))) }
 #line 910 "parser.cpp"
     break;
 
-  case 95: // multi_division_operator: "*"
-#line 337 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Mult; }
+  case 96: // $@31: %empty
+#line 343 "parser.y"
+                                  { NP(gen.np13_mult_div(yystack_[0].value.as < semantica::Operador > ())) }
 #line 916 "parser.cpp"
     break;
 
-  case 96: // multi_division_operator: "/"
-#line 338 "parser.y"
-                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Div; }
+  case 98: // multi_division_operator: "*"
+#line 348 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Mult; }
 #line 922 "parser.cpp"
     break;
 
-  case 97: // $@31: %empty
-#line 343 "parser.y"
-                                  { NP(gen.np18_abre_parentesis()) }
+  case 99: // multi_division_operator: "/"
+#line 349 "parser.y"
+                                  { yylhs.value.as < semantica::Operador > () = semantica::Operador::Div; }
 #line 928 "parser.cpp"
     break;
 
-  case 98: // factor: "(" $@31 expresion ")"
-#line 345 "parser.y"
-                                  { NP(gen.np19_cierra_parentesis()) }
+  case 100: // $@32: %empty
+#line 354 "parser.y"
+                                  { NP(gen.np18_abre_parentesis()) }
 #line 934 "parser.cpp"
     break;
 
-  case 99: // $@32: %empty
-#line 346 "parser.y"
-                                  { NP(gen.np37_id_factor(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
+  case 101: // factor: "(" $@32 expresion ")"
+#line 356 "parser.y"
+                                  { NP(gen.np19_cierra_parentesis()) }
 #line 940 "parser.cpp"
     break;
 
-  case 100: // factor: "id" $@32 id_factor
-#line 347 "parser.y"
-                                  { if (yystack_[0].value.as < bool > ()) { NP(gen.np41_resultado_llamada(pos(yystack_[2].location))) }
-                                    else    { NP(gen.np9_operando_id(yystack_[2].value.as < std::string > (), pos(yystack_[2].location))) } }
-#line 947 "parser.cpp"
+  case 102: // $@33: %empty
+#line 357 "parser.y"
+                                  { NP(gen.np37_id_factor(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
+#line 946 "parser.cpp"
     break;
 
-  case 102: // factor: sum_sub_operator id_cte
-#line 350 "parser.y"
-                                  { NP(gen.np11_signo(yystack_[1].value.as < semantica::Operador > (), pos(yystack_[0].location))) }
+  case 103: // factor: "id" $@33 id_factor
+#line 358 "parser.y"
+                                  { if (yystack_[0].value.as < bool > ()) { NP(gen.np41_resultado_llamada(pos(yystack_[2].location))) }
+                                    else    { NP(gen.np9_operando_id(yystack_[2].value.as < std::string > (), pos(yystack_[2].location))) } }
 #line 953 "parser.cpp"
     break;
 
-  case 103: // $@33: %empty
-#line 355 "parser.y"
-                                  { NP(gen.np38_inicio_llamada()) }
+  case 105: // factor: sum_sub_operator id_cte
+#line 361 "parser.y"
+                                  { NP(gen.np11_signo(yystack_[1].value.as < semantica::Operador > (), pos(yystack_[0].location))) }
 #line 959 "parser.cpp"
     break;
 
-  case 104: // $@34: %empty
-#line 357 "parser.y"
-                                  { NP(gen.np40_fin_llamada()) }
+  case 106: // $@34: %empty
+#line 366 "parser.y"
+                                  { NP(gen.np38_inicio_llamada()) }
 #line 965 "parser.cpp"
     break;
 
-  case 105: // id_factor: "(" $@33 if_expresiones ")" $@34 ";"
-#line 358 "parser.y"
-                                  { yylhs.value.as < bool > () = true; }
+  case 107: // $@35: %empty
+#line 368 "parser.y"
+                                  { NP(gen.np40_fin_llamada()) }
 #line 971 "parser.cpp"
     break;
 
-  case 106: // id_factor: %empty
-#line 359 "parser.y"
-                                  { yylhs.value.as < bool > () = false; }
+  case 108: // id_factor: "(" $@34 if_expresiones ")" $@35 ";"
+#line 369 "parser.y"
+                                  { yylhs.value.as < bool > () = true; }
 #line 977 "parser.cpp"
     break;
 
-  case 107: // id_cte: "id"
-#line 364 "parser.y"
-                                  { NP(gen.np9_operando_id(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
+  case 109: // id_factor: %empty
+#line 370 "parser.y"
+                                  { yylhs.value.as < bool > () = false; }
 #line 983 "parser.cpp"
     break;
 
-  case 109: // cte: "cte.int"
-#line 370 "parser.y"
-                                  { NP(gen.np10_operando_cte(yystack_[0].value.as < std::string > (), semantica::Tipo::Int)) }
+  case 110: // id_cte: "id"
+#line 375 "parser.y"
+                                  { NP(gen.np9_operando_id(yystack_[0].value.as < std::string > (), pos(yystack_[0].location))) }
 #line 989 "parser.cpp"
     break;
 
-  case 110: // cte: "cte.float"
-#line 371 "parser.y"
-                                  { NP(gen.np10_operando_cte(yystack_[0].value.as < std::string > (), semantica::Tipo::Float)) }
+  case 112: // cte: "cte.int"
+#line 381 "parser.y"
+                                  { NP(gen.np10_operando_cte(yystack_[0].value.as < std::string > (), semantica::Tipo::Int)) }
 #line 995 "parser.cpp"
     break;
 
+  case 113: // cte: "cte.float"
+#line 382 "parser.y"
+                                  { NP(gen.np10_operando_cte(yystack_[0].value.as < std::string > (), semantica::Tipo::Float)) }
+#line 1001 "parser.cpp"
+    break;
 
-#line 999 "parser.cpp"
+
+#line 1005 "parser.cpp"
 
             default:
               break;
@@ -1179,20 +1185,21 @@ namespace yy {
     {
     "end of file", "error", "invalid token", "program", "main", "end",
   "var", "int", "float", "if", "else", "while", "do", "print", "read",
-  "void", "id", "cte.int", "cte.float", "cte.string", "=", "+", "-", ">",
-  "<", "!=", "*", "/", ";", ":", ",", "(", ")", "{", "}", "[", "]",
-  "$accept", "programa", "$@1", "$@2", "dec_var", "var", "multi_var",
+  "void", "return", "id", "cte.int", "cte.float", "cte.string", "=", "+",
+  "-", ">", "<", "!=", "*", "/", ";", ":", ",", "(", ")", "{", "}", "[",
+  "]", "$accept", "programa", "$@1", "$@2", "dec_var", "var", "multi_var",
   "$@3", "another_var", "id", "$@4", "more_id", "$@5", "type", "body",
   "dec_funcs", "$@6", "$@7", "funcs", "$@8", "$@9", "$@10", "$@11",
   "param", "$@12", "multi_param", "statements", "multi_statements",
   "statement", "a_f", "$@13", "assign_fcall", "$@14", "$@15", "$@16",
   "$@17", "condition", "$@18", "$@19", "else_statement", "$@20", "cycle",
-  "$@21", "$@22", "$@23", "if_expresiones", "expresiones", "$@24",
-  "multi_expresion", "print", "obj_to_print", "print_item", "more_print",
-  "read", "$@25", "expresion", "compare_exp", "$@26", "compare_operator",
-  "exp", "$@27", "more_termino", "$@28", "sum_sub_operator", "termino",
-  "$@29", "multi_factor", "$@30", "multi_division_operator", "factor",
-  "$@31", "$@32", "id_factor", "$@33", "$@34", "id_cte", "cte", YY_NULLPTR
+  "$@21", "$@22", "$@23", "return_stmt", "$@24", "if_expresiones",
+  "expresiones", "$@25", "multi_expresion", "print", "obj_to_print",
+  "print_item", "more_print", "read", "$@26", "expresion", "compare_exp",
+  "$@27", "compare_operator", "exp", "$@28", "more_termino", "$@29",
+  "sum_sub_operator", "termino", "$@30", "multi_factor", "$@31",
+  "multi_division_operator", "factor", "$@32", "$@33", "id_factor", "$@34",
+  "$@35", "id_cte", "cte", YY_NULLPTR
     };
     return yy_sname[yysymbol];
   }
@@ -1246,31 +1253,32 @@ namespace yy {
 
 
 
-  const signed char parser::yypact_ninf_ = -115;
+  const short parser::yypact_ninf_ = -128;
 
   const signed char parser::yytable_ninf_ = -1;
 
-  const signed char
+  const short
   parser::yypact_[] =
   {
-      21,    -9,    17,  -115,  -115,     1,    40,    16,    26,  -115,
-    -115,  -115,    20,  -115,  -115,  -115,  -115,    54,    29,    44,
-      45,    45,  -115,    46,  -115,  -115,  -115,  -115,  -115,    31,
-    -115,    32,    34,    -5,    58,    29,    16,    50,    36,  -115,
-      37,    38,  -115,    -5,    39,    -5,  -115,  -115,  -115,  -115,
-    -115,  -115,  -115,  -115,  -115,    41,    42,     4,    47,    -3,
-      55,    11,    43,  -115,  -115,  -115,    44,    48,  -115,  -115,
-    -115,  -115,  -115,  -115,    49,    14,    27,  -115,  -115,  -115,
-       4,  -115,    52,    56,  -115,  -115,  -115,  -115,  -115,  -115,
-    -115,    40,    51,     4,  -115,  -115,  -115,  -115,  -115,  -115,
-    -115,  -115,  -115,    33,    30,    53,    59,    -3,  -115,    57,
-       4,     4,    60,  -115,  -115,  -115,    61,    -5,     4,  -115,
-    -115,  -115,  -115,  -115,  -115,  -115,  -115,  -115,    63,  -115,
-      62,  -115,  -115,    50,  -115,    31,     4,  -115,    65,  -115,
-       4,     4,    64,  -115,    67,  -115,    66,  -115,    68,    69,
-    -115,  -115,  -115,  -115,    -5,  -115,    70,     4,  -115,  -115,
-    -115,    -5,    71,  -115,  -115,  -115,    72,    74,  -115,  -115,
-      75,  -115,  -115,  -115,    26,  -115
+       6,   -11,    12,  -128,  -128,    -2,    48,     1,    21,  -128,
+    -128,  -128,     4,  -128,  -128,  -128,  -128,    36,    26,    30,
+      41,    41,  -128,    43,  -128,  -128,  -128,  -128,  -128,    29,
+    -128,    32,    33,    -6,    59,    26,     1,    49,    35,  -128,
+      38,    39,     3,  -128,    -6,    37,    -6,  -128,  -128,  -128,
+    -128,  -128,  -128,  -128,  -128,  -128,  -128,    44,    40,     3,
+      45,    27,    51,  -128,  -128,  -128,  -128,  -128,  -128,  -128,
+     -10,    34,  -128,  -128,  -128,    -8,    42,  -128,  -128,  -128,
+      30,    46,    47,     3,  -128,    52,    50,  -128,  -128,    54,
+       3,    55,  -128,  -128,  -128,  -128,  -128,  -128,  -128,  -128,
+      20,    28,  -128,  -128,  -128,  -128,  -128,    48,  -128,    56,
+      58,    27,  -128,    57,  -128,  -128,    60,  -128,     3,  -128,
+    -128,  -128,  -128,  -128,  -128,     3,     3,    61,  -128,    -6,
+    -128,  -128,  -128,    62,     3,  -128,  -128,     3,     3,  -128,
+      63,  -128,  -128,    49,  -128,    29,    65,    64,  -128,    66,
+    -128,  -128,    68,  -128,    67,  -128,    69,  -128,  -128,    -6,
+    -128,  -128,    71,     3,  -128,  -128,    -6,    72,  -128,    73,
+    -128,  -128,    74,  -128,  -128,    75,  -128,  -128,  -128,    21,
+    -128
   };
 
   const signed char
@@ -1279,129 +1287,129 @@ namespace yy {
        0,     0,     0,     2,     1,     0,     5,     0,    20,     6,
       12,     7,     0,    17,    18,    21,    23,     0,    14,     0,
        0,     0,     3,     0,    13,     8,    25,    22,    24,     0,
-      15,     0,     0,     0,     0,    14,    10,    30,     0,    58,
-       0,     0,    44,     0,     0,    36,    38,    39,    40,    41,
-      42,     4,    16,    11,     9,     0,     0,     0,     0,     0,
-       0,     0,     0,    19,    37,    35,     0,     0,    99,   109,
-     110,    88,    89,    97,     0,    77,     0,    83,    90,   101,
-       0,    71,     0,    72,    70,    74,    46,    49,    45,    43,
-      31,     5,   106,     0,    52,    80,    81,    82,    76,    78,
-     107,   102,   108,    85,    92,     0,     0,     0,    69,     0,
-       0,    62,    33,    26,   103,   100,     0,     0,     0,    84,
-      86,    95,    96,    91,    93,    59,    68,    73,     0,    47,
-       0,    63,    64,    30,    32,     0,    62,    98,    55,    79,
-       0,     0,     0,    75,     0,    50,    66,    34,     0,     0,
-      56,    53,    87,    94,     0,    48,     0,     0,    65,    27,
-     104,     0,     0,    60,    51,    67,     0,     0,    57,    54,
-       0,    28,   105,    61,    20,    29
+      15,     0,     0,     0,     0,    14,    10,    30,     0,    59,
+       0,     0,     0,    45,     0,     0,    36,    38,    39,    40,
+      43,    41,    42,     4,    16,    11,     9,     0,     0,     0,
+       0,     0,     0,   102,   112,   113,    91,    92,   100,    63,
+      80,     0,    86,    93,   104,     0,     0,    19,    37,    35,
+       0,     0,     0,     0,    74,     0,    75,    73,    77,   109,
+       0,     0,    83,    84,    85,    79,    81,   110,   105,   111,
+      88,    95,    47,    50,    46,    44,    31,     5,    53,     0,
+       0,     0,    72,     0,   106,   103,     0,    64,     0,    87,
+      89,    98,    99,    94,    96,     0,    65,    33,    26,     0,
+      60,    71,    76,     0,    65,   101,    82,     0,     0,    48,
+       0,    66,    67,    30,    32,     0,    56,     0,    78,     0,
+      90,    97,     0,    51,    69,    34,     0,    57,    54,     0,
+     107,    49,     0,     0,    68,    27,     0,     0,    61,     0,
+      52,    70,     0,    58,    55,     0,   108,    28,    62,    20,
+      29
   };
 
-  const signed char
+  const short
   parser::yypgoto_[] =
   {
-    -115,  -115,  -115,  -115,   -19,  -115,    73,  -115,  -115,  -115,
-    -115,    76,  -115,   -18,   -58,   -94,  -115,  -115,    84,  -115,
-    -115,  -115,  -115,   -45,  -115,  -115,   -33,  -115,  -114,  -115,
-    -115,  -115,  -115,  -115,  -115,  -115,  -115,  -115,  -115,  -115,
-    -115,  -115,  -115,  -115,  -115,   -44,   -60,  -115,  -115,  -115,
-      -1,  -115,  -115,  -115,  -115,   -57,  -115,  -115,  -115,  -113,
-    -115,  -115,  -115,     5,   -34,  -115,  -115,  -115,  -115,  -115,
-    -115,  -115,  -115,  -115,  -115,  -115,    77
+    -128,  -128,  -128,  -128,   -29,  -128,    76,  -128,  -128,  -128,
+    -128,    53,  -128,   -18,   -51,   -84,  -128,  -128,    84,  -128,
+    -128,  -128,  -128,   -36,  -128,  -128,   -13,  -128,  -127,  -128,
+    -128,  -128,  -128,  -128,  -128,  -128,  -128,  -128,  -128,  -128,
+    -128,  -128,  -128,  -128,  -128,  -128,  -128,   -26,   -54,  -128,
+    -128,  -128,    -1,  -128,  -128,  -128,  -128,   -42,  -128,  -128,
+    -128,  -114,  -128,  -128,  -128,    11,   -25,  -128,  -128,  -128,
+    -128,  -128,  -128,  -128,  -128,  -128,  -128,  -128,    70
   };
 
   const unsigned char
   parser::yydefgoto_[] =
   {
-       0,     2,     5,    29,     8,     9,    11,    31,    54,    12,
+       0,     2,     5,    29,     8,     9,    11,    31,    56,    12,
       18,    24,    35,    16,    34,    17,    20,    21,    27,    32,
-     135,   166,   174,    56,   112,   134,    44,    65,    45,    46,
-      61,    88,   110,   144,   111,   156,    47,   117,   162,   151,
-     161,    48,    58,   142,   170,   130,   131,   146,   158,    49,
-      82,    83,   108,    50,   109,   132,    98,   118,    99,    75,
-     103,   119,   140,    76,    77,   104,   123,   141,   124,    78,
-      93,    92,   115,   136,   167,   101,    79
+     145,   172,   179,    58,   127,   144,    45,    79,    46,    47,
+      75,   104,   125,   152,   126,   162,    48,   129,   167,   158,
+     166,    49,    60,   147,   175,    50,    91,   140,   141,   154,
+     164,    51,    85,    86,   112,    52,   113,   142,    95,   118,
+      96,    70,   100,   119,   137,    71,    72,   101,   123,   138,
+     124,    73,    90,    89,   115,   134,   169,    98,    74
   };
 
   const unsigned char
   parser::yytable_[] =
   {
-      74,    25,    84,   138,    38,   139,    39,     3,    40,    41,
-      62,    42,    64,    68,    69,    70,    81,     4,    71,    72,
-      68,    69,    70,   105,     1,    71,    72,   152,    73,     6,
-      43,    86,    10,    13,    14,    73,   116,    95,    96,    97,
-     163,    15,    87,   100,    69,    70,     7,   168,    90,    19,
-      84,    13,    14,   129,    71,    72,   121,   122,    22,    23,
-      36,    26,    30,    51,    33,    37,    55,    57,    59,    60,
-      66,    85,   113,    63,    67,   150,   154,   148,    80,    89,
-     175,    94,   114,    91,   106,   125,   107,   126,   147,   128,
-     133,   143,   149,   137,   145,   155,   157,   165,   164,   169,
-     171,   160,   172,   173,   159,    28,   127,   153,   120,    53,
-       0,    52,     0,     0,     0,     0,     0,     0,     0,     0,
+      69,    25,   146,    38,   136,    39,     3,    40,    41,     1,
+      42,    43,     4,   102,    92,    93,    94,    82,    10,    87,
+      63,    64,    65,   150,   103,    66,    67,     6,    13,    14,
+      44,    76,   168,    78,    19,    68,    15,    13,    14,   173,
+      22,   109,    66,    67,    63,    64,    65,    84,   116,    66,
+      67,    97,    64,    65,     7,   121,   122,    23,    26,    68,
+      30,    36,   106,    33,    53,    37,    57,    59,    88,    87,
+      61,    62,    77,    81,    80,   157,   159,    83,   128,   105,
+     108,   111,   107,   139,   117,   110,   114,   131,    54,   130,
+     133,   148,   143,   135,   156,   180,   153,   161,   163,   160,
+     170,   174,   176,   177,   178,    28,   165,   155,   149,   171,
+     132,   120,    55,   151,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   102
+       0,    99
   };
 
   const short
   parser::yycheck_[] =
   {
-      57,    19,    59,   117,     9,   118,    11,    16,    13,    14,
-      43,    16,    45,    16,    17,    18,    19,     0,    21,    22,
-      16,    17,    18,    80,     3,    21,    22,   140,    31,    28,
-      35,    20,    16,     7,     8,    31,    93,    23,    24,    25,
-     154,    15,    31,    16,    17,    18,     6,   161,    66,    29,
-     107,     7,     8,   110,    21,    22,    26,    27,     4,    30,
-      28,    16,    16,     5,    33,    31,    16,    31,    31,    31,
-      29,    16,    91,    34,    32,    10,    12,   135,    31,    36,
-     174,    32,    31,    35,    32,    32,    30,    28,   133,    32,
-      30,    28,   136,    32,    32,    28,    30,   157,    28,    28,
-      28,    32,    28,    28,    36,    21,   107,   141,   103,    36,
-      -1,    35,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      42,    19,   129,     9,   118,    11,    17,    13,    14,     3,
+      16,    17,     0,    21,    24,    25,    26,    59,    17,    61,
+      17,    18,    19,   137,    32,    22,    23,    29,     7,     8,
+      36,    44,   159,    46,    30,    32,    15,     7,     8,   166,
+       4,    83,    22,    23,    17,    18,    19,    20,    90,    22,
+      23,    17,    18,    19,     6,    27,    28,    31,    17,    32,
+      17,    29,    80,    34,     5,    32,    17,    32,    17,   111,
+      32,    32,    35,    33,    30,    10,    12,    32,   107,    37,
+      33,    31,    36,   125,    29,    33,    32,    29,    35,    33,
+      33,    29,    31,    33,   145,   179,    33,    29,    31,    33,
+      29,    29,    29,    29,    29,    21,    37,   143,   134,   163,
+     111,   100,    36,   138,    -1,    -1,    -1,    -1,    -1,    -1,
       -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
       -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    76
+      -1,    71
   };
 
   const signed char
   parser::yystos_[] =
   {
-       0,     3,    38,    16,     0,    39,    28,     6,    41,    42,
-      16,    43,    46,     7,     8,    15,    50,    52,    47,    29,
-      53,    54,     4,    30,    48,    50,    16,    55,    55,    40,
-      16,    44,    56,    33,    51,    49,    28,    31,     9,    11,
-      13,    14,    16,    35,    63,    65,    66,    73,    78,    86,
-      90,     5,    48,    43,    45,    16,    60,    31,    79,    31,
-      31,    67,    63,    34,    63,    64,    29,    32,    16,    17,
-      18,    21,    22,    31,    92,    96,   100,   101,   106,   113,
-      31,    19,    87,    88,    92,    16,    20,    31,    68,    36,
-      50,    35,   108,   107,    32,    23,    24,    25,    93,    95,
-      16,   112,   113,    97,   102,    92,    32,    30,    89,    91,
-      69,    71,    61,    41,    31,   109,    92,    74,    94,    98,
-     100,    26,    27,   103,   105,    32,    28,    87,    32,    92,
-      82,    83,    92,    30,    62,    57,   110,    32,    65,    96,
-      99,   104,    80,    28,    70,    32,    84,    60,    51,    82,
-      10,    76,    96,   101,    12,    28,    72,    30,    85,    36,
-      32,    77,    75,    65,    28,    83,    58,   111,    65,    28,
-      81,    28,    28,    28,    59,    52
+       0,     3,    39,    17,     0,    40,    29,     6,    42,    43,
+      17,    44,    47,     7,     8,    15,    51,    53,    48,    30,
+      54,    55,     4,    31,    49,    51,    17,    56,    56,    41,
+      17,    45,    57,    34,    52,    50,    29,    32,     9,    11,
+      13,    14,    16,    17,    36,    64,    66,    67,    74,    79,
+      83,    89,    93,     5,    49,    44,    46,    17,    61,    32,
+      80,    32,    32,    17,    18,    19,    22,    23,    32,    95,
+      99,   103,   104,   109,   116,    68,    64,    35,    64,    65,
+      30,    33,    95,    32,    20,    90,    91,    95,    17,   111,
+     110,    84,    24,    25,    26,    96,    98,    17,   115,   116,
+     100,   105,    21,    32,    69,    37,    51,    36,    33,    95,
+      33,    31,    92,    94,    32,   112,    95,    29,    97,   101,
+     103,    27,    28,   106,   108,    70,    72,    62,    42,    75,
+      33,    29,    90,    33,   113,    33,    99,   102,   107,    95,
+      85,    86,    95,    31,    63,    58,    66,    81,    29,    85,
+      99,   104,    71,    33,    87,    61,    52,    10,    77,    12,
+      33,    29,    73,    31,    88,    37,    78,    76,    66,   114,
+      29,    86,    59,    66,    29,    82,    29,    29,    29,    60,
+      53
   };
 
   const signed char
   parser::yyr1_[] =
   {
-       0,    37,    39,    40,    38,    41,    41,    42,    44,    43,
-      45,    45,    47,    46,    48,    49,    48,    50,    50,    51,
-      52,    53,    52,    54,    52,    56,    57,    58,    59,    55,
-      60,    61,    60,    62,    62,    63,    64,    64,    65,    65,
-      65,    65,    65,    65,    67,    66,    69,    70,    68,    71,
-      72,    68,    74,    75,    73,    76,    77,    76,    79,    80,
-      81,    78,    82,    82,    84,    83,    85,    85,    86,    87,
-      88,    88,    89,    89,    91,    90,    92,    93,    94,    93,
-      95,    95,    95,    97,    96,    98,    99,    98,   100,   100,
-     102,   101,   103,   104,   103,   105,   105,   107,   106,   108,
-     106,   106,   106,   110,   111,   109,   109,   112,   112,   113,
-     113
+       0,    38,    40,    41,    39,    42,    42,    43,    45,    44,
+      46,    46,    48,    47,    49,    50,    49,    51,    51,    52,
+      53,    54,    53,    55,    53,    57,    58,    59,    60,    56,
+      61,    62,    61,    63,    63,    64,    65,    65,    66,    66,
+      66,    66,    66,    66,    66,    68,    67,    70,    71,    69,
+      72,    73,    69,    75,    76,    74,    77,    78,    77,    80,
+      81,    82,    79,    84,    83,    85,    85,    87,    86,    88,
+      88,    89,    90,    91,    91,    92,    92,    94,    93,    95,
+      96,    97,    96,    98,    98,    98,   100,    99,   101,   102,
+     101,   103,   103,   105,   104,   106,   107,   106,   108,   108,
+     110,   109,   111,   109,   109,   109,   113,   114,   112,   112,
+     115,   115,   116,   116
   };
 
   const signed char
@@ -1411,14 +1419,14 @@ namespace yy {
        0,     1,     0,     3,     0,     0,     4,     1,     1,     3,
        0,     0,     3,     0,     3,     0,     0,     0,     0,    14,
        0,     0,     5,     0,     2,     2,     0,     1,     1,     1,
-       1,     1,     1,     3,     0,     3,     0,     0,     5,     0,
-       0,     6,     0,     0,     9,     0,     0,     3,     0,     0,
-       0,    10,     0,     1,     0,     3,     0,     2,     5,     2,
-       1,     1,     0,     2,     0,     6,     2,     0,     0,     3,
-       1,     1,     1,     0,     3,     0,     0,     3,     1,     1,
-       0,     3,     0,     0,     3,     1,     1,     0,     4,     0,
-       3,     1,     2,     0,     0,     6,     0,     1,     1,     1,
-       1
+       1,     1,     1,     1,     3,     0,     3,     0,     0,     5,
+       0,     0,     6,     0,     0,     9,     0,     0,     3,     0,
+       0,     0,    10,     0,     4,     0,     1,     0,     3,     0,
+       2,     5,     2,     1,     1,     0,     2,     0,     6,     2,
+       0,     0,     3,     1,     1,     1,     0,     3,     0,     0,
+       3,     1,     1,     0,     3,     0,     0,     3,     1,     1,
+       0,     4,     0,     3,     1,     2,     0,     0,     6,     0,
+       1,     1,     1,     1
   };
 
 
@@ -1428,18 +1436,18 @@ namespace yy {
   const short
   parser::yyrline_[] =
   {
-       0,   119,   119,   122,   119,   130,   131,   135,   139,   139,
-     144,   145,   149,   149,   154,   155,   155,   160,   161,   165,
-     170,   171,   171,   173,   173,   178,   180,   182,   183,   178,
-     188,   189,   189,   194,   195,   200,   204,   205,   209,   210,
-     211,   212,   213,   214,   218,   218,   223,   224,   223,   226,
-     228,   226,   234,   235,   233,   240,   241,   241,   246,   248,
-     249,   246,   254,   255,   260,   260,   265,   266,   270,   274,
-     278,   279,   283,   284,   288,   288,   294,   298,   299,   299,
-     304,   305,   306,   310,   310,   315,   316,   316,   321,   322,
-     326,   326,   331,   332,   332,   337,   338,   343,   343,   346,
-     346,   349,   350,   355,   357,   355,   359,   364,   365,   370,
-     371
+       0,   121,   121,   124,   121,   132,   133,   137,   141,   141,
+     146,   147,   151,   151,   156,   157,   157,   162,   163,   167,
+     172,   173,   173,   175,   175,   180,   182,   184,   185,   180,
+     190,   191,   191,   196,   197,   202,   206,   207,   211,   212,
+     213,   214,   215,   216,   217,   221,   221,   226,   227,   226,
+     229,   231,   229,   237,   238,   236,   243,   244,   244,   249,
+     251,   252,   249,   260,   260,   265,   266,   271,   271,   276,
+     277,   281,   285,   289,   290,   294,   295,   299,   299,   305,
+     309,   310,   310,   315,   316,   317,   321,   321,   326,   327,
+     327,   332,   333,   337,   337,   342,   343,   343,   348,   349,
+     354,   354,   357,   357,   360,   361,   366,   368,   366,   370,
+     375,   376,   381,   382
   };
 
   void
@@ -1471,9 +1479,9 @@ namespace yy {
 
 
 } // yy
-#line 1475 "parser.cpp"
+#line 1483 "parser.cpp"
 
-#line 374 "parser.y"
+#line 385 "parser.y"
 
 
 /* ---------------- Reporte de errores ---------------- */
@@ -1513,7 +1521,9 @@ void yy::parser::report_syntax_error(const context& ctx) const
   if (!ctx.lookahead().empty())
     std::cerr << ", se encontró " << nombre(ctx.token());
 
-  enum { MAX = 6 };
+  /* Si hay más de MAX tokens posibles, Bison no regresa ninguno.
+     Con return, al inicio de un estatuto hay 7 (if while print read return id [). */
+  enum { MAX = 8 };
   symbol_kind_type esperados[MAX];
   int n = ctx.expected_tokens(esperados, MAX);
   for (int i = 0; i < n; ++i)

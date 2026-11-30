@@ -1,6 +1,6 @@
 /* ============================================================
  * cuadruplos.cpp — Pilas, fila de cuádruplos y puntos neurálgicos
- *                  NP9–NP41 de Baby_Duck
+ *                  NP9–NP42 de Baby_Duck
  * ============================================================ */
 
 #include "cuadruplos.hpp"
@@ -27,6 +27,7 @@ std::string simbolo(OpCuadruplo op)
     case OpCuadruplo::Gosub:      return "GOSUB";
     case OpCuadruplo::EndFunc:    return "ENDFUNC";
     case OpCuadruplo::End:        return "END";
+    case OpCuadruplo::Return:     return "RETURN";
     default:                      return simbolo(a_cubo(op));   /* + - * / > < != = */
   }
 }
@@ -215,23 +216,21 @@ void GeneradorCuadruplos::np20_id_estatuto(const std::string& id, Pos p)
 }
 
 /* NP21  = : el id guardado debe ser una variable; id, su tipo y = a las pilas.
-   Dentro de una función int/float, su propio nombre es su valor de retorno. */
+   (cambia con return) Antes, dentro de una función int/float su propio
+   nombre era su valor de retorno (fib_n = ...). Ahora el valor se regresa
+   con return, así que asignar al nombre de una función es error. */
 void GeneradorCuadruplos::np21_asignacion()
 {
   const std::string& id = id_estatuto_;
-  if (const Variable* v = sem_.buscar_variable(id)) {
-    meter(v->dir, id, v->tipo);
-  } else {
+  const Variable* v = sem_.buscar_variable(id);
+  if (!v) {
     const Funcion* f = sem_.dir_func.buscar(id);
-    if (!f || f->tipo == Tipo::Programa)
-      throw ErrorSemantico("variable '" + id + "' no declarada", pos_estatuto_);
-    if (f->tipo == Tipo::Void)
-      throw ErrorSemantico("la función '" + id + "' es void: no regresa un valor", pos_estatuto_);
-    if (f != &sem_.actual())
-      throw ErrorSemantico("el valor de retorno de '" + id + "' solo se asigna dentro de su cuerpo",
+    if (f && f->tipo != Tipo::Programa)
+      throw ErrorSemantico("'" + id + "' es una función: su valor se regresa con return, no con =",
                            pos_estatuto_);
-    meter(f->dir_retorno, id, f->tipo);
+    throw ErrorSemantico("variable '" + id + "' no declarada", pos_estatuto_);
   }
+  meter(v->dir, id, v->tipo);
   pOper_.push(OpCuadruplo::Asigna);
 }
 
@@ -303,9 +302,15 @@ void GeneradorCuadruplos::np29_inicio_cuerpo()
   sem_.actual().cuad_inicio = siguiente();
 }
 
-/* NP30  ] : genera ENDFUNC. */
+/* NP30  ] : (cambia con return) una función int/float debe tener al menos
+   un return; luego genera ENDFUNC. El ENDFUNC se sigue generando porque
+   las funciones void (y los caminos sin return) terminan con él. */
 void GeneradorCuadruplos::np30_endfunc()
 {
+  const Funcion& f = sem_.actual();
+  if (f.tipo != Tipo::Void && !f.tiene_return)
+    throw ErrorSemantico("la función '" + f.nombre + "' es de tipo " + nombre(f.tipo) +
+                         " y no tiene return", f.pos);
   agregar(OpCuadruplo::EndFunc, -1, "", -1, "", -1, "");
 }
 
@@ -429,6 +434,31 @@ void GeneradorCuadruplos::np41_resultado_llamada(Pos p)
   Operando t = nuevo_temporal(f->tipo, p);
   agregar(OpCuadruplo::Asigna, f->dir_retorno, f->nombre, -1, "", t.dir, t.nombre);
   meter(t.dir, t.nombre, f->tipo);
+}
+
+/* ======================= Return ======================= */
+
+/* NP42  return EXPRESIÓN : saca el resultado y su tipo.
+   Validaciones: el return va dentro de una función (no en main), la función
+   no es void, y cubo(tipo de la función, tipo del resultado, =) no es error.
+   Genera (RETURN, resultado, —, dir_retorno). En la máquina virtual,
+   RETURN copia el valor a dir_retorno y sale de la función (como ENDFUNC). */
+void GeneradorCuadruplos::np42_return(Pos p)
+{
+  Tipo t;
+  Operando valor = sacar(t);
+  Funcion& f = sem_.actual();
+
+  if (f.tipo == Tipo::Programa)
+    throw ErrorSemantico("return solo se usa dentro de una función, no en main", p);
+  if (f.tipo == Tipo::Void)
+    throw ErrorSemantico("la función '" + f.nombre + "' es void: no puede regresar un valor", p);
+  if (CuboSemantico::resultado(f.tipo, t, Operador::Asigna) == Tipo::Error)
+    throw ErrorSemantico("la función '" + f.nombre + "' es de tipo " + nombre(f.tipo) +
+                         " y no puede regresar " + nombre(t), p);
+
+  agregar(OpCuadruplo::Return, valor.dir, valor.nombre, -1, "", f.dir_retorno, f.nombre);
+  f.tiene_return = true;
 }
 
 /* ---------------- Desplegar ---------------- */

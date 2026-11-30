@@ -93,6 +93,7 @@ struct Funcion {
   int dir_retorno = -1;          /* int/float: dirección global donde deja su valor */
   Recursos variables_usadas;     /* para el ERA: locales (en el programa, globales) */
   Recursos temporales_usados;    /* para el ERA: temporales */
+  bool tiene_return = false;     /* NP42 lo pone en true; NP30 lo revisa */
 };
 
 class DirectorioFunciones {

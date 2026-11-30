@@ -1,12 +1,13 @@
 /* ============================================================
  * parser.y — Analizador sintáctico de Baby_Duck (Bison, C++)
  *
- * Es la CFG de la Tarea 0, regla por regla:
+ * Es la CFG, regla por regla:
  *   <X> → a          se escribe   x : a
  *   <X> → ε          se escribe   x : %empty
  * Los no terminales van en minúsculas y sin acento (<EXPRESIÓN> → expresion)
- * porque <VAR>, <PRINT> y <READ> se llaman igual que los tokens VAR, PRINT
- * y READ, y Bison no permite que un símbolo sea token y no terminal a la vez.
+ * porque <VAR>, <PRINT>, <READ> y <RETURN> se llaman igual que los tokens
+ * VAR, PRINT, READ y RETURN, y Bison no permite que un símbolo sea token y
+ * no terminal a la vez.
  *
  * Generar:  bison -o parser.cpp parser.y
  *           (produce parser.cpp, parser.hpp y location.hh)
@@ -80,6 +81,7 @@
 %token PROGRAM "program"  MAIN "main"  END "end"  VAR "var"
 %token INT "int"  FLOAT "float"  IF "if"  ELSE "else"
 %token WHILE "while"  DO "do"  PRINT "print"  READ "read"  VOID "void"
+%token RETURN "return"
 %token <std::string> ID         "id"
 %token <std::string> CTE_INT    "cte.int"
 %token <std::string> CTE_FLOAT  "cte.float"
@@ -111,7 +113,7 @@
    Las acciones { NP(sem.npX_...) } son los puntos neurálgicos del
    análisis semántico (ver semantica.cpp y SEMANTICA.md). Van a la mitad
    de la regla para que se ejecuten en el orden en que se lee el programa.
-   Las acciones { NP(gen.npX_...) } son NP9–NP41: llenan las pilas y la fila
+   Las acciones { NP(gen.npX_...) } son NP9–NP42: llenan las pilas y la fila
    de cuádruplos (ver cuadruplos.cpp). */
 
 /* <Programa> → program id ; <DEC_VAR> <DEC_FUNCS> main <BODY> end */
@@ -211,6 +213,7 @@ statement
   | cycle
   | print
   | read
+  | return_stmt
   | LSQUAREBRACKTS statements RSQUAREBRACKTS
   ;
 
@@ -247,6 +250,14 @@ cycle
     LPARENTHESES expresion
     RPARENTHESES                  { NP(gen.np35_gotof_while(pos(@4))) }
     DO statement                  { NP(gen.np36_fin_while()) }
+    SEMICOLON
+  ;
+
+/* <RETURN> → return <EXPRESIÓN> ;
+   NP42 valida que esté dentro de una función int/float y que el tipo
+   de la expresión se pueda regresar; genera (RETURN, resultado, —, dir_retorno). */
+return_stmt
+  : RETURN expresion              { NP(gen.np42_return(pos(@1))) }
     SEMICOLON
   ;
 
@@ -410,7 +421,9 @@ void yy::parser::report_syntax_error(const context& ctx) const
   if (!ctx.lookahead().empty())
     std::cerr << ", se encontró " << nombre(ctx.token());
 
-  enum { MAX = 6 };
+  /* Si hay más de MAX tokens posibles, Bison no regresa ninguno.
+     Con return, al inicio de un estatuto hay 7 (if while print read return id [). */
+  enum { MAX = 8 };
   symbol_kind_type esperados[MAX];
   int n = ctx.expected_tokens(esperados, MAX);
   for (int i = 0; i < n; ++i)

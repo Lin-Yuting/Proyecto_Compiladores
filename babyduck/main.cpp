@@ -37,7 +37,7 @@ static const char* nombre_token(yy::parser::symbol_kind_type k)
 #define T(x) case S::S_##x: return #x;
   switch (k) {
     T(PROGRAM) T(MAIN) T(END) T(VAR) T(INT) T(FLOAT) T(IF) T(ELSE)
-    T(WHILE) T(DO) T(PRINT) T(READ) T(VOID)
+    T(WHILE) T(DO) T(PRINT) T(READ) T(VOID) T(RETURN)
     T(ID) T(CTE_INT) T(CTE_FLOAT) T(CTE_STRING)
     T(ASSIGNEQUAL) T(ADD) T(MINUS) T(GREATERTHAN) T(LESSTHAN)
     T(NOEQUAL) T(MULTI) T(DIVISION)

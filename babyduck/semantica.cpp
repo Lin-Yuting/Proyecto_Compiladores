@@ -312,12 +312,13 @@ void Contexto::np5_inicio_funcion(const std::string& id, Pos p)
     throw ErrorSemantico("función '" + id + "' doblemente declarada (ya estaba declarada en la línea " +
                          std::to_string(previa->pos.linea) + ")", p);
   }
-  actual_ = dir_func.agregar(id, tipo_retorno_, p);
+  actual_ = dir_func.agregar(id, tipo_retorno_, p);   /* tiene_return empieza en false */
 
   /* Cada función empieza sus locales y temporales desde la base. */
   mem.reiniciar_locales();
-  /* BabyDuck no tiene return: una función int/float deja su valor en una
-     variable global con su nombre, que se asigna dentro de su cuerpo. */
+  /* Una función int/float deja su valor en una dirección global (dir_retorno).
+     La escribe el return (NP42) y quien llama la copia a un temporal (NP41).
+     Es global para que el valor siga ahí cuando ENDFUNC/RETURN libera la memoria. */
   if (tipo_retorno_ != Tipo::Void)
     actual_->dir_retorno = direccion(Segmento::Global, tipo_retorno_, p);
 }

@@ -1,12 +1,11 @@
 # Resultados del test plan de BabyDuck
 
-Ejecución: 2026-11-29. **51 de 51 casos pasan** (0 fallan).
+Ejecución: 2026-11-30. **62 de 62 casos pasan** (0 fallan).
 
 ## Resumen
 
 | Caso | Qué prueba | Esperado | Obtenido | Resultado |
 |---|---|---|---|---|
-| **A. Estructura y bloques opcionales** | | | | |
 | test_01 | Estructura: programa mínimo, sin VARS ni funciones | Aceptado | Aceptado | **PASA** |
 | test_02 | Estructura: solo VARS, sin funciones | Aceptado | Aceptado | **PASA** |
 | test_03 | Estructura: solo una función void sin parámetros ni VARS locales | Aceptado | Aceptado | **PASA** |
@@ -17,7 +16,6 @@ Ejecución: 2026-11-29. **51 de 51 casos pasan** (0 fallan).
 | test_08 | Estructura: archivo vacío | Sintaxis | Sintaxis | **PASA** |
 | test_09 | Estructura: función sin los corchetes [ ] | Sintaxis | Sintaxis | **PASA** |
 | test_10 | Estructura: main con cuerpo vacío (*) STATEMENTS pide al menos un estatuto | Sintaxis | Sintaxis | **PASA** |
-| **B. Tipos y constantes** | | | | |
 | test_11 | Tipos: variables int con cte.int | Aceptado | Aceptado | **PASA** |
 | test_12 | Tipos: variables float con cte.float | Aceptado | Aceptado | **PASA** |
 | test_13 | Tipos: cte.string en print (normal, vacío, con símbolos, varios) | Aceptado | Aceptado | **PASA** |
@@ -33,16 +31,14 @@ Ejecución: 2026-11-29. **51 de 51 casos pasan** (0 fallan).
 | test_23 | String: con comillas simples | Lexico | Lexico | **PASA** |
 | test_24 | String: partido en dos líneas | Lexico | Lexico | **PASA** |
 | test_25 | String: asignar cte.string a una variable (solo se permite en print) | Sintaxis | Sintaxis | **PASA** |
-| test_26 | Tipos: tipo string en VARS, no existe (*) con id sin "_" sería Sintaxis | Lexico | Lexico | **PASA** |
-| **C. Identificadores** | | | | |
+| test_26 | Tipos: tipo string en VARS, no existe ("string" es un id válido y el parser pide int o float) | Sintaxis | Sintaxis | **PASA** |
 | test_27 | Ids: válidos con un "_", mayúsculas, dígitos y prefijo de palabra reservada | Aceptado | Aceptado | **PASA** |
-| test_28 | Ids: sin "_" (*) con la regex actual es error | Lexico | Lexico | **PASA** |
-| test_29 | Ids: con dos "_" (*) con la regex actual es error | Lexico | Lexico | **PASA** |
+| test_28 | Ids: sin "_" (contador), el "_" es opcional | Aceptado | Aceptado | **PASA** |
+| test_29 | Ids: varios "_" separados por letras o dígitos (a_b_c) | Aceptado | Aceptado | **PASA** |
 | test_30 | Ids: empieza con "_" | Lexico | Lexico | **PASA** |
 | test_31 | Ids: termina con "_" | Lexico | Lexico | **PASA** |
 | test_32 | Ids: empieza con dígito (1_abc) | Sintaxis | Sintaxis | **PASA** |
 | test_33 | Ids: palabra reservada como id | Sintaxis | Sintaxis | **PASA** |
-| **D. Estatutos, expresiones y errores** | | | | |
 | test_34 | Estatutos: if, if-else y else con bloque [ ] | Aceptado | Aceptado | **PASA** |
 | test_35 | Estatutos: while con un estatuto y con bloque [ ] | Aceptado | Aceptado | **PASA** |
 | test_36 | Estatutos: read y los tres comparadores > < != | Aceptado | Aceptado | **PASA** |
@@ -60,12 +56,20 @@ Ejecución: 2026-11-29. **51 de 51 casos pasan** (0 fallan).
 | test_48 | Errores: llamada con coma al final de los argumentos | Sintaxis | Sintaxis | **PASA** |
 | test_49 | Errores: llamada dentro de expresión sin el ";" extra (*) así lo pide el diagrama de F_CALL | Sintaxis | Sintaxis | **PASA** |
 | test_50 | Errores: comentarios con // no existen en el lenguaje | Sintaxis | Sintaxis | **PASA** |
-| **Prueba completa** | | | | |
+| test_51 | Ids: dos "_" seguidos (a__b) | Lexico | Lexico | **PASA** |
 | test_fibonacci | Fibonacci: read, while, if/else y función recursiva | Aceptado | Aceptado | **PASA** |
+| test_52 | Return: función int que regresa una expresión y se usa dentro de otra expresión | Aceptado | Aceptado | **PASA** |
+| test_53 | Return: dentro de un while y un if (sale antes), y return int en una función float | Aceptado | Aceptado | **PASA** |
+| test_54 | Return: en main (solo se usa dentro de una función) | Semantica | Semantica | **PASA** |
+| test_55 | Return: con valor en una función void | Semantica | Semantica | **PASA** |
+| test_56 | Return: float (int / int) en una función int | Semantica | Semantica | **PASA** |
+| test_57 | Return: función int sin ningún return | Semantica | Semantica | **PASA** |
+| test_58 | Return: asignar al nombre de la función (la forma de antes) ya no se permite | Semantica | Semantica | **PASA** |
+| test_59 | Return: sin expresión (return;) | Sintaxis | Sintaxis | **PASA** |
+| test_60 | Return: sin ";" al final | Sintaxis | Sintaxis | **PASA** |
+| test_61 | Return: palabra reservada usada como id | Sintaxis | Sintaxis | **PASA** |
 
 ## Programas de prueba
-
-### A. Estructura y bloques opcionales
 
 #### test_01: Estructura: programa mínimo, sin VARS ni funciones
 
@@ -139,6 +143,7 @@ void say_hello(veces_n : int) [
 int suma_ab(val_a : int, val_b : int) [
   {
     print("hello", val_a + val_b);
+    return val_a + val_b;
   }
 ];
 float mitad_x(val_x : float) [
@@ -146,6 +151,7 @@ float mitad_x(val_x : float) [
   {
     res_x = val_x / 2.0;
     print("hello", res_x);
+    return res_x;
   }
 ];
 main {
@@ -255,9 +261,7 @@ end
 ```
 
 - **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 3, columna 1: error de sintaxis, se encontró '}', se esperaba 'if' o 'while' o 'print' o 'read' o id o '['`
-
-### B. Tipos y constantes
+- **Salida de babyduck:** `Línea 3, columna 1: error de sintaxis, se encontró '}', se esperaba 'if' o 'while' o 'print' o 'read' o 'return' o id o '['`
 
 #### test_11: Tipos: variables int con cte.int
 
@@ -514,7 +518,7 @@ end
 - **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
 - **Salida de babyduck:** `Línea 4, columna 11: error de sintaxis, se encontró cte.string, se esperaba id o cte.int o cte.float o '+' o '-' o '('`
 
-#### test_26: Tipos: tipo string en VARS, no existe (*) con id sin "_" sería Sintaxis
+#### test_26: Tipos: tipo string en VARS, no existe ("string" es un id válido y el parser pide int o float)
 
 Programa `tests/test_26.bd`:
 
@@ -527,10 +531,8 @@ main {
 end
 ```
 
-- **Esperado:** Lexico · **Obtenido:** Lexico · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 2, columna 13: error léxico: 'string' no cumple la expresión regular de id`
-
-### C. Identificadores
+- **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 2, columna 13: error de sintaxis, se encontró id, se esperaba 'int' o 'float'`
 
 #### test_27: Ids: válidos con un "_", mayúsculas, dígitos y prefijo de palabra reservada
 
@@ -550,7 +552,7 @@ end
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
 - **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
-#### test_28: Ids: sin "_" (*) con la regex actual es error
+#### test_28: Ids: sin "_" (contador), el "_" es opcional
 
 Programa `tests/test_28.bd`:
 
@@ -563,10 +565,10 @@ main {
 end
 ```
 
-- **Esperado:** Lexico · **Obtenido:** Lexico · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 2, columna 5: error léxico: 'contador' no cumple la expresión regular de id`
+- **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
-#### test_29: Ids: con dos "_" (*) con la regex actual es error
+#### test_29: Ids: varios "_" separados por letras o dígitos (a_b_c)
 
 Programa `tests/test_29.bd`:
 
@@ -579,8 +581,8 @@ main {
 end
 ```
 
-- **Esperado:** Lexico · **Obtenido:** Lexico · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 2, columna 5: error léxico: 'a_b_c' no cumple la expresión regular de id`
+- **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
 
 #### test_30: Ids: empieza con "_"
 
@@ -645,8 +647,6 @@ end
 
 - **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
 - **Salida de babyduck:** `Línea 2, columna 5: error de sintaxis, se encontró 'if', se esperaba id`
-
-### D. Estatutos, expresiones y errores
 
 #### test_34: Estatutos: if, if-else y else con bloque [ ]
 
@@ -713,7 +713,7 @@ Programa `tests/test_37.bd`:
 program test_37;
 var num_a : int;
 int suma_ab(val_a : int, val_b : int) [
-  { print("hello", val_a + val_b); }
+  { print("hello", val_a + val_b); return val_a + val_b; }
 ];
 main {
   num_a = suma_ab(1, 2); ;
@@ -870,7 +870,7 @@ end
 ```
 
 - **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 3, columna 9: error de sintaxis, se encontró ')'`
+- **Salida de babyduck:** `Línea 3, columna 9: error de sintaxis, se encontró ')', se esperaba id o cte.int o cte.float o cte.string o '+' o '-' o '('`
 
 #### test_47: Errores: read con una constante
 
@@ -913,7 +913,7 @@ Programa `tests/test_49.bd`:
 program test_49;
 var num_a : int;
 int suma_ab(val_a : int, val_b : int) [
-  { print("hello", val_a + val_b); }
+  { print("hello", val_a + val_b); return val_a + val_b; }
 ];
 main {
   num_a = suma_ab(1, 2);
@@ -938,9 +938,23 @@ end
 ```
 
 - **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
-- **Salida de babyduck:** `Línea 3, columna 3: error de sintaxis, se encontró '/', se esperaba 'if' o 'while' o 'print' o 'read' o id o '['`
+- **Salida de babyduck:** `Línea 3, columna 3: error de sintaxis, se encontró '/', se esperaba 'if' o 'while' o 'print' o 'read' o 'return' o id o '['`
 
-### Prueba completa
+#### test_51: Ids: dos "_" seguidos (a__b)
+
+Programa `tests/test_51.bd`:
+
+```
+program test_51;
+var a__b : int;
+main {
+  print("hello");
+}
+end
+```
+
+- **Esperado:** Lexico · **Obtenido:** Lexico · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 2, columna 5: error léxico: 'a__b' no cumple la expresión regular de id`
 
 #### test_fibonacci: Fibonacci: read, while, if/else y función recursiva
 
@@ -952,9 +966,9 @@ var cnt_n, num_i : int;
 int fib_n(val_n : int) [
   {
     if (val_n < 2)
-      fib_n = val_n;
+      return val_n;
     else
-      fib_n = fib_n(val_n - 1); + fib_n(val_n - 2); ;
+      return fib_n(val_n - 1); + fib_n(val_n - 2); ;
     ;
   }
 ];
@@ -972,3 +986,208 @@ end
 
 - **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
 - **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
+
+#### test_52: Return: función int que regresa una expresión y se usa dentro de otra expresión
+
+Programa `tests/test_52.bd`:
+
+```
+program test_52;
+var num_a : int;
+int suma_ab(val_a : int, val_b : int) [
+  {
+    return val_a + val_b;
+  }
+];
+main {
+  num_a = suma_ab(3, 4); * 2;
+  print(num_a);
+}
+end
+```
+
+- **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
+
+#### test_53: Return: dentro de un while y un if (sale antes), y return int en una función float
+
+Programa `tests/test_53.bd`:
+
+```
+program test_53;
+var val_x : float;
+float busca_x(lim_n : int) [
+  var cont_i : int;
+  {
+    cont_i = 0;
+    while (cont_i < lim_n) do [
+      if (cont_i > 2) return cont_i * 1.5; ;
+      cont_i = cont_i + 1;
+    ] ;
+    return 0;
+  }
+];
+main {
+  val_x = busca_x(10);;
+  print(val_x);
+}
+end
+```
+
+- **Esperado:** Aceptado · **Obtenido:** Aceptado · **Resultado: PASA**
+- **Salida de babyduck:** `Programa válido: análisis léxico, sintáctico y semántico correctos.`
+
+#### test_54: Return: en main (solo se usa dentro de una función)
+
+Programa `tests/test_54.bd`:
+
+```
+program test_54;
+var num_a : int;
+main {
+  num_a = 1;
+  return num_a;
+}
+end
+```
+
+- **Esperado:** Semantica · **Obtenido:** Semantica · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 5, columna 3: error semántico: return solo se usa dentro de una función, no en main`
+
+#### test_55: Return: con valor en una función void
+
+Programa `tests/test_55.bd`:
+
+```
+program test_55;
+void say_hello() [
+  {
+    print("hello");
+    return 1;
+  }
+];
+main {
+  say_hello();
+}
+end
+```
+
+- **Esperado:** Semantica · **Obtenido:** Semantica · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 5, columna 5: error semántico: la función 'say_hello' es void: no puede regresar un valor`
+
+#### test_56: Return: float (int / int) en una función int
+
+Programa `tests/test_56.bd`:
+
+```
+program test_56;
+int mitad_n(val_n : int) [
+  {
+    return val_n / 2;
+  }
+];
+main {
+  print(mitad_n(4););
+}
+end
+```
+
+- **Esperado:** Semantica · **Obtenido:** Semantica · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 4, columna 5: error semántico: la función 'mitad_n' es de tipo int y no puede regresar float`
+
+#### test_57: Return: función int sin ningún return
+
+Programa `tests/test_57.bd`:
+
+```
+program test_57;
+int doble_n(val_n : int) [
+  {
+    print(val_n * 2);
+  }
+];
+main {
+  print(doble_n(4););
+}
+end
+```
+
+- **Esperado:** Semantica · **Obtenido:** Semantica · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 2, columna 5: error semántico: la función 'doble_n' es de tipo int y no tiene return`
+
+#### test_58: Return: asignar al nombre de la función (la forma de antes) ya no se permite
+
+Programa `tests/test_58.bd`:
+
+```
+program test_58;
+int doble_n(val_n : int) [
+  {
+    doble_n = val_n * 2;
+    return doble_n;
+  }
+];
+main {
+  print(doble_n(4););
+}
+end
+```
+
+- **Esperado:** Semantica · **Obtenido:** Semantica · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 4, columna 5: error semántico: 'doble_n' es una función: su valor se regresa con return, no con =`
+
+#### test_59: Return: sin expresión (return;)
+
+Programa `tests/test_59.bd`:
+
+```
+program test_59;
+int uno_n() [
+  {
+    return;
+  }
+];
+main {
+  print(uno_n(););
+}
+end
+```
+
+- **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 4, columna 11: error de sintaxis, se encontró ';', se esperaba id o cte.int o cte.float o '+' o '-' o '('`
+
+#### test_60: Return: sin ";" al final
+
+Programa `tests/test_60.bd`:
+
+```
+program test_60;
+int uno_n() [
+  {
+    return 1
+  }
+];
+main {
+  print(uno_n(););
+}
+end
+```
+
+- **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 5, columna 3: error de sintaxis, se encontró '}', se esperaba ';'`
+
+#### test_61: Return: palabra reservada usada como id
+
+Programa `tests/test_61.bd`:
+
+```
+program test_61;
+var return : int;
+main {
+  print("hello");
+}
+end
+```
+
+- **Esperado:** Sintaxis · **Obtenido:** Sintaxis · **Resultado: PASA**
+- **Salida de babyduck:** `Línea 2, columna 5: error de sintaxis, se encontró 'return', se esperaba id`

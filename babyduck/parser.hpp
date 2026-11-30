@@ -45,7 +45,7 @@
 #ifndef YY_YY_PARSER_HPP_INCLUDED
 # define YY_YY_PARSER_HPP_INCLUDED
 // "%code requires" blocks.
-#line 33 "parser.y"
+#line 34 "parser.y"
 
   #include <string>
   #include "semantica.hpp"
@@ -491,27 +491,28 @@ namespace yy {
     PRINT = 268,                   // "print"
     READ = 269,                    // "read"
     VOID = 270,                    // "void"
-    ID = 271,                      // "id"
-    CTE_INT = 272,                 // "cte.int"
-    CTE_FLOAT = 273,               // "cte.float"
-    CTE_STRING = 274,              // "cte.string"
-    ASSIGNEQUAL = 275,             // "="
-    ADD = 276,                     // "+"
-    MINUS = 277,                   // "-"
-    GREATERTHAN = 278,             // ">"
-    LESSTHAN = 279,                // "<"
-    NOEQUAL = 280,                 // "!="
-    MULTI = 281,                   // "*"
-    DIVISION = 282,                // "/"
-    SEMICOLON = 283,               // ";"
-    COLON = 284,                   // ":"
-    COMMA = 285,                   // ","
-    LPARENTHESES = 286,            // "("
-    RPARENTHESES = 287,            // ")"
-    LCURLYBRACKTS = 288,           // "{"
-    RCURLYBRACKTS = 289,           // "}"
-    LSQUAREBRACKTS = 290,          // "["
-    RSQUAREBRACKTS = 291           // "]"
+    RETURN = 271,                  // "return"
+    ID = 272,                      // "id"
+    CTE_INT = 273,                 // "cte.int"
+    CTE_FLOAT = 274,               // "cte.float"
+    CTE_STRING = 275,              // "cte.string"
+    ASSIGNEQUAL = 276,             // "="
+    ADD = 277,                     // "+"
+    MINUS = 278,                   // "-"
+    GREATERTHAN = 279,             // ">"
+    LESSTHAN = 280,                // "<"
+    NOEQUAL = 281,                 // "!="
+    MULTI = 282,                   // "*"
+    DIVISION = 283,                // "/"
+    SEMICOLON = 284,               // ";"
+    COLON = 285,                   // ":"
+    COMMA = 286,                   // ","
+    LPARENTHESES = 287,            // "("
+    RPARENTHESES = 288,            // ")"
+    LCURLYBRACKTS = 289,           // "{"
+    RCURLYBRACKTS = 290,           // "}"
+    LSQUAREBRACKTS = 291,          // "["
+    RSQUAREBRACKTS = 292           // "]"
       };
       /// Backward compatibility alias (Bison 3.6).
       typedef token_kind_type yytokentype;
@@ -528,7 +529,7 @@ namespace yy {
     {
       enum symbol_kind_type
       {
-        YYNTOKENS = 37, ///< Number of tokens.
+        YYNTOKENS = 38, ///< Number of tokens.
         S_YYEMPTY = -2,
         S_YYEOF = 0,                             // "end of file"
         S_YYerror = 1,                           // error
@@ -546,104 +547,107 @@ namespace yy {
         S_PRINT = 13,                            // "print"
         S_READ = 14,                             // "read"
         S_VOID = 15,                             // "void"
-        S_ID = 16,                               // "id"
-        S_CTE_INT = 17,                          // "cte.int"
-        S_CTE_FLOAT = 18,                        // "cte.float"
-        S_CTE_STRING = 19,                       // "cte.string"
-        S_ASSIGNEQUAL = 20,                      // "="
-        S_ADD = 21,                              // "+"
-        S_MINUS = 22,                            // "-"
-        S_GREATERTHAN = 23,                      // ">"
-        S_LESSTHAN = 24,                         // "<"
-        S_NOEQUAL = 25,                          // "!="
-        S_MULTI = 26,                            // "*"
-        S_DIVISION = 27,                         // "/"
-        S_SEMICOLON = 28,                        // ";"
-        S_COLON = 29,                            // ":"
-        S_COMMA = 30,                            // ","
-        S_LPARENTHESES = 31,                     // "("
-        S_RPARENTHESES = 32,                     // ")"
-        S_LCURLYBRACKTS = 33,                    // "{"
-        S_RCURLYBRACKTS = 34,                    // "}"
-        S_LSQUAREBRACKTS = 35,                   // "["
-        S_RSQUAREBRACKTS = 36,                   // "]"
-        S_YYACCEPT = 37,                         // $accept
-        S_programa = 38,                         // programa
-        S_39_1 = 39,                             // $@1
-        S_40_2 = 40,                             // $@2
-        S_dec_var = 41,                          // dec_var
-        S_var = 42,                              // var
-        S_multi_var = 43,                        // multi_var
-        S_44_3 = 44,                             // $@3
-        S_another_var = 45,                      // another_var
-        S_id = 46,                               // id
-        S_47_4 = 47,                             // $@4
-        S_more_id = 48,                          // more_id
-        S_49_5 = 49,                             // $@5
-        S_type = 50,                             // type
-        S_body = 51,                             // body
-        S_dec_funcs = 52,                        // dec_funcs
-        S_53_6 = 53,                             // $@6
-        S_54_7 = 54,                             // $@7
-        S_funcs = 55,                            // funcs
-        S_56_8 = 56,                             // $@8
-        S_57_9 = 57,                             // $@9
-        S_58_10 = 58,                            // $@10
-        S_59_11 = 59,                            // $@11
-        S_param = 60,                            // param
-        S_61_12 = 61,                            // $@12
-        S_multi_param = 62,                      // multi_param
-        S_statements = 63,                       // statements
-        S_multi_statements = 64,                 // multi_statements
-        S_statement = 65,                        // statement
-        S_a_f = 66,                              // a_f
-        S_67_13 = 67,                            // $@13
-        S_assign_fcall = 68,                     // assign_fcall
-        S_69_14 = 69,                            // $@14
-        S_70_15 = 70,                            // $@15
-        S_71_16 = 71,                            // $@16
-        S_72_17 = 72,                            // $@17
-        S_condition = 73,                        // condition
-        S_74_18 = 74,                            // $@18
-        S_75_19 = 75,                            // $@19
-        S_else_statement = 76,                   // else_statement
-        S_77_20 = 77,                            // $@20
-        S_cycle = 78,                            // cycle
-        S_79_21 = 79,                            // $@21
-        S_80_22 = 80,                            // $@22
-        S_81_23 = 81,                            // $@23
-        S_if_expresiones = 82,                   // if_expresiones
-        S_expresiones = 83,                      // expresiones
+        S_RETURN = 16,                           // "return"
+        S_ID = 17,                               // "id"
+        S_CTE_INT = 18,                          // "cte.int"
+        S_CTE_FLOAT = 19,                        // "cte.float"
+        S_CTE_STRING = 20,                       // "cte.string"
+        S_ASSIGNEQUAL = 21,                      // "="
+        S_ADD = 22,                              // "+"
+        S_MINUS = 23,                            // "-"
+        S_GREATERTHAN = 24,                      // ">"
+        S_LESSTHAN = 25,                         // "<"
+        S_NOEQUAL = 26,                          // "!="
+        S_MULTI = 27,                            // "*"
+        S_DIVISION = 28,                         // "/"
+        S_SEMICOLON = 29,                        // ";"
+        S_COLON = 30,                            // ":"
+        S_COMMA = 31,                            // ","
+        S_LPARENTHESES = 32,                     // "("
+        S_RPARENTHESES = 33,                     // ")"
+        S_LCURLYBRACKTS = 34,                    // "{"
+        S_RCURLYBRACKTS = 35,                    // "}"
+        S_LSQUAREBRACKTS = 36,                   // "["
+        S_RSQUAREBRACKTS = 37,                   // "]"
+        S_YYACCEPT = 38,                         // $accept
+        S_programa = 39,                         // programa
+        S_40_1 = 40,                             // $@1
+        S_41_2 = 41,                             // $@2
+        S_dec_var = 42,                          // dec_var
+        S_var = 43,                              // var
+        S_multi_var = 44,                        // multi_var
+        S_45_3 = 45,                             // $@3
+        S_another_var = 46,                      // another_var
+        S_id = 47,                               // id
+        S_48_4 = 48,                             // $@4
+        S_more_id = 49,                          // more_id
+        S_50_5 = 50,                             // $@5
+        S_type = 51,                             // type
+        S_body = 52,                             // body
+        S_dec_funcs = 53,                        // dec_funcs
+        S_54_6 = 54,                             // $@6
+        S_55_7 = 55,                             // $@7
+        S_funcs = 56,                            // funcs
+        S_57_8 = 57,                             // $@8
+        S_58_9 = 58,                             // $@9
+        S_59_10 = 59,                            // $@10
+        S_60_11 = 60,                            // $@11
+        S_param = 61,                            // param
+        S_62_12 = 62,                            // $@12
+        S_multi_param = 63,                      // multi_param
+        S_statements = 64,                       // statements
+        S_multi_statements = 65,                 // multi_statements
+        S_statement = 66,                        // statement
+        S_a_f = 67,                              // a_f
+        S_68_13 = 68,                            // $@13
+        S_assign_fcall = 69,                     // assign_fcall
+        S_70_14 = 70,                            // $@14
+        S_71_15 = 71,                            // $@15
+        S_72_16 = 72,                            // $@16
+        S_73_17 = 73,                            // $@17
+        S_condition = 74,                        // condition
+        S_75_18 = 75,                            // $@18
+        S_76_19 = 76,                            // $@19
+        S_else_statement = 77,                   // else_statement
+        S_78_20 = 78,                            // $@20
+        S_cycle = 79,                            // cycle
+        S_80_21 = 80,                            // $@21
+        S_81_22 = 81,                            // $@22
+        S_82_23 = 82,                            // $@23
+        S_return_stmt = 83,                      // return_stmt
         S_84_24 = 84,                            // $@24
-        S_multi_expresion = 85,                  // multi_expresion
-        S_print = 86,                            // print
-        S_obj_to_print = 87,                     // obj_to_print
-        S_print_item = 88,                       // print_item
-        S_more_print = 89,                       // more_print
-        S_read = 90,                             // read
-        S_91_25 = 91,                            // $@25
-        S_expresion = 92,                        // expresion
-        S_compare_exp = 93,                      // compare_exp
+        S_if_expresiones = 85,                   // if_expresiones
+        S_expresiones = 86,                      // expresiones
+        S_87_25 = 87,                            // $@25
+        S_multi_expresion = 88,                  // multi_expresion
+        S_print = 89,                            // print
+        S_obj_to_print = 90,                     // obj_to_print
+        S_print_item = 91,                       // print_item
+        S_more_print = 92,                       // more_print
+        S_read = 93,                             // read
         S_94_26 = 94,                            // $@26
-        S_compare_operator = 95,                 // compare_operator
-        S_exp = 96,                              // exp
+        S_expresion = 95,                        // expresion
+        S_compare_exp = 96,                      // compare_exp
         S_97_27 = 97,                            // $@27
-        S_more_termino = 98,                     // more_termino
-        S_99_28 = 99,                            // $@28
-        S_sum_sub_operator = 100,                // sum_sub_operator
-        S_termino = 101,                         // termino
+        S_compare_operator = 98,                 // compare_operator
+        S_exp = 99,                              // exp
+        S_100_28 = 100,                          // $@28
+        S_more_termino = 101,                    // more_termino
         S_102_29 = 102,                          // $@29
-        S_multi_factor = 103,                    // multi_factor
-        S_104_30 = 104,                          // $@30
-        S_multi_division_operator = 105,         // multi_division_operator
-        S_factor = 106,                          // factor
+        S_sum_sub_operator = 103,                // sum_sub_operator
+        S_termino = 104,                         // termino
+        S_105_30 = 105,                          // $@30
+        S_multi_factor = 106,                    // multi_factor
         S_107_31 = 107,                          // $@31
-        S_108_32 = 108,                          // $@32
-        S_id_factor = 109,                       // id_factor
-        S_110_33 = 110,                          // $@33
-        S_111_34 = 111,                          // $@34
-        S_id_cte = 112,                          // id_cte
-        S_cte = 113                              // cte
+        S_multi_division_operator = 108,         // multi_division_operator
+        S_factor = 109,                          // factor
+        S_110_32 = 110,                          // $@32
+        S_111_33 = 111,                          // $@33
+        S_id_factor = 112,                       // id_factor
+        S_113_34 = 113,                          // $@34
+        S_114_35 = 114,                          // $@35
+        S_id_cte = 115,                          // id_cte
+        S_cte = 116                              // cte
       };
     };
 
@@ -923,7 +927,7 @@ switch (yykind)
       {
 #if !defined _MSC_VER || defined __clang__
         YY_ASSERT (tok == token::YYEOF
-                   || (token::YYerror <= tok && tok <= token::VOID)
+                   || (token::YYerror <= tok && tok <= token::RETURN)
                    || (token::ASSIGNEQUAL <= tok && tok <= token::RSQUAREBRACKTS));
 #endif
       }
@@ -1225,6 +1229,21 @@ switch (yykind)
       make_VOID (const location_type& l)
       {
         return symbol_type (token::VOID, l);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_RETURN (location_type l)
+      {
+        return symbol_type (token::RETURN, std::move (l));
+      }
+#else
+      static
+      symbol_type
+      make_RETURN (const location_type& l)
+      {
+        return symbol_type (token::RETURN, l);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -1590,7 +1609,7 @@ switch (yykind)
     /// \param yyvalue   the value to check
     static bool yy_table_value_is_error_ (int yyvalue) YY_NOEXCEPT;
 
-    static const signed char yypact_ninf_;
+    static const short yypact_ninf_;
     static const signed char yytable_ninf_;
 
     /// Convert a scanner token kind \a t to a symbol kind.
@@ -1603,7 +1622,7 @@ switch (yykind)
     // Tables.
     // YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
     // STATE-NUM.
-    static const signed char yypact_[];
+    static const short yypact_[];
 
     // YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
     // Performed when YYTABLE does not specify something else to do.  Zero
@@ -1611,7 +1630,7 @@ switch (yykind)
     static const signed char yydefact_[];
 
     // YYPGOTO[NTERM-NUM].
-    static const signed char yypgoto_[];
+    static const short yypgoto_[];
 
     // YYDEFGOTO[NTERM-NUM].
     static const unsigned char yydefgoto_[];
@@ -1863,8 +1882,8 @@ switch (yykind)
     /// Constants.
     enum
     {
-      yylast_ = 153,     ///< Last index in yytable_.
-      yynnts_ = 77,  ///< Number of nonterminal symbols.
+      yylast_ = 141,     ///< Last index in yytable_.
+      yynnts_ = 79,  ///< Number of nonterminal symbols.
       yyfinal_ = 4 ///< Termination state number.
     };
 
@@ -1914,10 +1933,10 @@ switch (yykind)
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
       15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
       25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
-      35,    36
+      35,    36,    37
     };
     // Last valid token kind.
-    const int code_max = 291;
+    const int code_max = 292;
 
     if (t <= 0)
       return symbol_kind::S_YYEOF;
@@ -2075,18 +2094,18 @@ switch (yykind)
 
 
 } // yy
-#line 2079 "parser.hpp"
+#line 2098 "parser.hpp"
 
 
 // "%code provides" blocks.
-#line 47 "parser.y"
+#line 48 "parser.y"
 
   /* Firma de yylex que usan el lexer y el main. */
   #define YY_DECL yy::parser::symbol_type yylex()
   YY_DECL;
   extern yy::location loc;
 
-#line 2090 "parser.hpp"
+#line 2109 "parser.hpp"
 
 
 #endif // !YY_YY_PARSER_HPP_INCLUDED

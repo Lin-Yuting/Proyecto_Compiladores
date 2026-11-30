@@ -1,0 +1,11 @@
+program test_55;
+void say_hello() [
+  {
+    print("hello");
+    return 1;
+  }
+];
+main {
+  say_hello();
+}
+end

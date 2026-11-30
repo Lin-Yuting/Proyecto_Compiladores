@@ -1,0 +1,37 @@
+BABYDUCK-OBJ 1
+# nombre inicio var_int var_float temp_int temp_float temp_bool dir_retorno n_params parametros...
+FUNCIONES 2
+test_53 0 0 2 0 1 0 -1 0
+busca_x 2 2 0 1 1 2 2001 1 3000
+# direccion tipo valor
+CONSTANTES 5
+8000 int 0
+8001 int 2
+9000 float 1.5
+8002 int 1
+8003 int 10
+# codigo izq der res
+# codigos: 0 +  1 -  2 *  3 /  4 >  5 <  6 !=  7 =  8 NEG  9 PRINT  10 READ
+#          12 GOTO  13 GOTOF  14 ERA  15 PARAM  16 GOSUB  17 ENDFUNC  18 END  19 RETURN
+CUADRUPLOS 20
+12 -1 -1 14   # 1 GOTO
+7 8000 -1 3001   # 2 =
+5 3001 3000 7000   # 3 <
+13 7000 -1 12   # 4 GOTOF
+4 3001 8001 7001   # 5 >
+13 7001 -1 9   # 6 GOTOF
+2 3001 9000 6000   # 7 *
+19 6000 -1 2001   # 8 RETURN
+0 3001 8002 5000   # 9 +
+7 5000 -1 3001   # 10 =
+12 -1 -1 3   # 11 GOTO
+19 8000 -1 2001   # 12 RETURN
+17 -1 -1 -1   # 13 ENDFUNC
+14 -1 -1 1   # 14 ERA
+15 8003 -1 1   # 15 PARAM
+16 1 -1 2   # 16 GOSUB
+7 2001 -1 6000   # 17 =
+7 6000 -1 2000   # 18 =
+9 -1 -1 2000   # 19 PRINT
+18 -1 -1 -1   # 20 END
+FIN

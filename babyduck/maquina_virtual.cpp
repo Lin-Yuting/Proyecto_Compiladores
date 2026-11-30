@@ -30,8 +30,9 @@ std::string sin_comillas(const std::string& s)
 const char* nombre_codigo(int op)
 {
   static const char* nombres[] = {"+", "-", "*", "/", ">", "<", "!=", "=", "NEG", "PRINT", "READ",
-                                  "(", "GOTO", "GOTOF", "ERA", "PARAM", "GOSUB", "ENDFUNC", "END"};
-  return (op >= SUMA && op <= END) ? nombres[op] : "?";
+                                  "(", "GOTO", "GOTOF", "ERA", "PARAM", "GOSUB", "ENDFUNC", "END",
+                                  "RETURN"};
+  return (op >= SUMA && op <= RETURN) ? nombres[op] : "?";
 }
 
 } // namespace
@@ -92,6 +93,23 @@ Valor& MaquinaVirtual::celda(int dir, Memoria& local)
   if (it == m->end())
     error("la dirección " + std::to_string(dir) + " no está reservada en la memoria");
   return it->second;
+}
+
+/* ENDFUNC y RETURN: libera la memoria activa y despierta la dormida del tope. */
+int MaquinaVirtual::salir_de_funcion(const char* codigo)
+{
+  if (dormidas_.empty()) error(std::string(codigo) + " sin una llamada activa");
+  MemoriaDormida& d = dormidas_.top();
+  if (traza_)
+    *traza_ << "[" << ip_ << "] " << codigo << ": libera la memoria de " << nombre(funcion_activa_)
+            << ' ' << texto(activa_) << ", despierta la de " << nombre(d.funcion)
+            << " y regresa al " << d.regreso << "; dormidas: " << dormidas_.size() - 1
+            << "; global " << texto(global_) << '\n';
+  activa_ = std::move(d.memoria);
+  funcion_activa_ = d.funcion;
+  int regreso = d.regreso;
+  dormidas_.pop();
+  return regreso;
 }
 
 /* ---------------- Operaciones ---------------- */
@@ -289,20 +307,18 @@ void MaquinaVirtual::ejecutar()
         break;
       }
 
-      case ENDFUNC: { /* libera la memoria activa y despierta la dormida */
-        if (dormidas_.empty()) error("ENDFUNC sin una llamada activa");
-        MemoriaDormida& d = dormidas_.top();
+      case RETURN: { /* el valor (memoria activa) va a dir_retorno (global); luego sale */
+        asignar(celda(q.res), celda(q.izq));
         if (traza_)
-          *traza_ << "[" << ip_ << "] ENDFUNC: libera la memoria de " << nombre(funcion_activa_) << ' '
-                  << texto(activa_) << ", despierta la de " << nombre(d.funcion)
-                  << " y regresa al " << d.regreso << "; dormidas: " << dormidas_.size() - 1
-                  << "; global " << texto(global_) << '\n';
-        activa_ = std::move(d.memoria);
-        funcion_activa_ = d.funcion;
-        siguiente = d.regreso;
-        dormidas_.pop();
+          *traza_ << "[" << ip_ << "] RETURN " << nombre(funcion_activa_) << ": " << q.res
+                  << " = " << texto(celda(q.res)) << '\n';
+        siguiente = salir_de_funcion("RETURN");
         break;
       }
+
+      case ENDFUNC: /* libera la memoria activa y despierta la dormida */
+        siguiente = salir_de_funcion("ENDFUNC");
+        break;
 
       case END:
         if (traza_) *traza_ << "[" << ip_ << "] END: memoria global " << texto(global_) << '\n';

@@ -4,7 +4,7 @@ int suma_ab(val_a : int, val_b : int) [
   var tmp_c : int;
   {
     tmp_c = val_a + val_b;
-    suma_ab = tmp_c * 2;
+    return tmp_c * 2;
   }
 ];
 void muestra_x(val_x : float) [

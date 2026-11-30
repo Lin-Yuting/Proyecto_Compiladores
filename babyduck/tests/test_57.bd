@@ -1,0 +1,10 @@
+program test_57;
+int doble_n(val_n : int) [
+  {
+    print(val_n * 2);
+  }
+];
+main {
+  print(doble_n(4););
+}
+end

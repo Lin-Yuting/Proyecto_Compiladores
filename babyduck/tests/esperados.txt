@@ -1,6 +1,3 @@
-# test_XX | ESPERADO | qué prueba
-
-## A. Estructura y bloques opcionales
 test_01 | Aceptado | Estructura: programa mínimo, sin VARS ni funciones
 test_02 | Aceptado | Estructura: solo VARS, sin funciones
 test_03 | Aceptado | Estructura: solo una función void sin parámetros ni VARS locales
@@ -11,8 +8,6 @@ test_07 | Sintaxis | Estructura: falta end al final
 test_08 | Sintaxis | Estructura: archivo vacío
 test_09 | Sintaxis | Estructura: función sin los corchetes [ ]
 test_10 | Sintaxis | Estructura: main con cuerpo vacío (*) STATEMENTS pide al menos un estatuto
-
-## B. Tipos y constantes
 test_11 | Aceptado | Tipos: variables int con cte.int
 test_12 | Aceptado | Tipos: variables float con cte.float
 test_13 | Aceptado | Tipos: cte.string en print (normal, vacío, con símbolos, varios)
@@ -28,18 +23,14 @@ test_22 | Lexico | String: sin comilla de cierre
 test_23 | Lexico | String: con comillas simples
 test_24 | Lexico | String: partido en dos líneas
 test_25 | Sintaxis | String: asignar cte.string a una variable (solo se permite en print)
-test_26 | Lexico | Tipos: tipo string en VARS, no existe (*) con id sin "_" sería Sintaxis
-
-## C. Identificadores
+test_26 | Sintaxis | Tipos: tipo string en VARS, no existe ("string" es un id válido y el parser pide int o float)
 test_27 | Aceptado | Ids: válidos con un "_", mayúsculas, dígitos y prefijo de palabra reservada
-test_28 | Lexico | Ids: sin "_" (*) con la regex actual es error
-test_29 | Lexico | Ids: con dos "_" (*) con la regex actual es error
+test_28 | Aceptado | Ids: sin "_" (contador), el "_" es opcional
+test_29 | Aceptado | Ids: varios "_" separados por letras o dígitos (a_b_c)
 test_30 | Lexico | Ids: empieza con "_"
 test_31 | Lexico | Ids: termina con "_"
 test_32 | Sintaxis | Ids: empieza con dígito (1_abc)
 test_33 | Sintaxis | Ids: palabra reservada como id
-
-## D. Estatutos, expresiones y errores
 test_34 | Aceptado | Estatutos: if, if-else y else con bloque [ ]
 test_35 | Aceptado | Estatutos: while con un estatuto y con bloque [ ]
 test_36 | Aceptado | Estatutos: read y los tres comparadores > < !=
@@ -57,6 +48,15 @@ test_47 | Sintaxis | Errores: read con una constante
 test_48 | Sintaxis | Errores: llamada con coma al final de los argumentos
 test_49 | Sintaxis | Errores: llamada dentro de expresión sin el ";" extra (*) así lo pide el diagrama de F_CALL
 test_50 | Sintaxis | Errores: comentarios con // no existen en el lenguaje
-
-## Prueba completa
+test_51 | Lexico | Ids: dos "_" seguidos (a__b)
 test_fibonacci | Aceptado | Fibonacci: read, while, if/else y función recursiva
+test_52 | Aceptado | Return: función int que regresa una expresión y se usa dentro de otra expresión
+test_53 | Aceptado | Return: dentro de un while y un if (sale antes), y return int en una función float
+test_54 | Semantica | Return: en main (solo se usa dentro de una función)
+test_55 | Semantica | Return: con valor en una función void
+test_56 | Semantica | Return: float (int / int) en una función int
+test_57 | Semantica | Return: función int sin ningún return
+test_58 | Semantica | Return: asignar al nombre de la función (la forma de antes) ya no se permite
+test_59 | Sintaxis | Return: sin expresión (return;)
+test_60 | Sintaxis | Return: sin ";" al final
+test_61 | Sintaxis | Return: palabra reservada usada como id
