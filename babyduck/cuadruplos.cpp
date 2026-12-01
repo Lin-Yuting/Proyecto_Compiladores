@@ -218,7 +218,7 @@ void GeneradorCuadruplos::np20_id_estatuto(const std::string& id, Pos p)
   pos_llamada_ = p;
 }
 
-/* NP21  = : el id guardado debe ser una variable; id, su tipo y = a las pilas.
+/* NP21  = : el id guardado debe ser una variable; id, su tipo y = a las pilas. */
 void GeneradorCuadruplos::np21_asignacion()
 {
   const std::string& id = id_estatuto_;
