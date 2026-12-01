@@ -20,7 +20,7 @@ void reservar(Memoria& m, int base, int n, const Valor& inicial)
   for (int i = 0; i < n; ++i) m[base + i] = inicial;
 }
 
-/* "hola" -> hola */
+/* quita las comillas de las letras "hola" -> hola */
 std::string sin_comillas(const std::string& s)
 {
   if (s.size() >= 2 && s.front() == '"' && s.back() == '"') return s.substr(1, s.size() - 2);
@@ -37,7 +37,7 @@ const char* nombre_codigo(int op)
 
 } // namespace
 
-/* ---------------- Carga: memoria global, constantes y main ---------------- */
+/* ---------------- Carga la memoria global, constantes y main ---------------- */
 
 MaquinaVirtual::MaquinaVirtual(const Programa& prog, std::istream& entrada, std::ostream& salida,
                                std::ostream* traza)

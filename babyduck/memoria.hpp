@@ -12,8 +12,10 @@
  * Locales y temporales se reinician al empezar cada función (y main):
  * cada llamada tiene su propia memoria local, así que las direcciones
  * se repiten entre funciones. Las constantes se guardan una sola vez.
+ * empieza en 1000 para dejar espacio a las direcciones de error (0–999)
+ * y a las de recursos (ERA).
  *
- * No depende de semantica.hpp (semantica.hpp lo incluye a él).
+ * No depende de semantica.hpp
  * ============================================================ */
 
 #pragma once
@@ -29,7 +31,7 @@ namespace semantica {
 enum class Segmento { Global, Local, Temporal, Constante };
 enum class TipoDir { Int, Float, Bool, String };
 
-/* Cuántas direcciones de cada tipo usa un segmento (lo que pide el ERA). */
+/* Primero cuantas direcciones de cada tipo usa un segmento (lo que pide el ERA como recurso). */
 struct Recursos {
   int ints = 0;
   int floats = 0;
@@ -48,8 +50,8 @@ public:
 
   MemoriaVirtual();
 
-  /* Siguiente dirección libre. Lanza std::out_of_range si se acaba el rango
-     o si el segmento no tiene ese tipo (por ejemplo, bool global). */
+  /* Siguiente dirección libre. std::out_of_range si se acaba el rango
+     o si el segmento no tiene ese tipo(-1) */
   int asignar(Segmento s, TipoDir t);
 
   /* Dirección de una constante; si ya existía, regresa la misma. */
@@ -68,7 +70,7 @@ public:
   void imprimir_constantes(std::ostream& os) const;
 
 private:
-  int siguiente_[4][4];                                   /* [segmento][tipo] */
+  int siguiente_[4][4];  /* [segmento][tipo] */
   std::map<std::pair<TipoDir, std::string>, int> dir_cte_;
   std::vector<Constante> constantes_;
 };

@@ -1,6 +1,5 @@
 /* ============================================================
  * cuadruplos.cpp — Pilas, fila de cuádruplos y puntos neurálgicos
- *                  NP9–NP42 de Baby_Duck
  * ============================================================ */
 
 #include "cuadruplos.hpp"
@@ -34,7 +33,7 @@ std::string simbolo(OpCuadruplo op)
 
 namespace {
 
-/* Rellena con espacios contando caracteres, no bytes (para "—"). */
+/* Rellena con espacios contando caracteres, si no hay bytes (para "—"). */
 std::string col(const std::string& s, std::size_t ancho)
 {
   std::size_t n = 0;
@@ -72,7 +71,7 @@ GeneradorCuadruplos::Operando GeneradorCuadruplos::sacar(Tipo& tipo)
   return o;
 }
 
-/* Temporal nuevo: dirección del segmento temporal de su tipo. */
+/* Temporal: dirección del segmento temporal de su tipo. */
 GeneradorCuadruplos::Operando GeneradorCuadruplos::nuevo_temporal(Tipo tipo, Pos p)
 {
   return {sem_.direccion(Segmento::Temporal, tipo, p), "t" + std::to_string(++temporales_)};
@@ -116,9 +115,13 @@ bool GeneradorCuadruplos::pilas_vacias() const
          pSaltos_.empty() && pLlamadas_.empty();
 }
 
-/* Rutina "generar cuádruplo":
-   1. saca el operador   2. saca derecho e izquierdo   3. consulta el cubo
-   4. crea un temporal   5. agrega el cuádruplo        6. mete el temporal */
+/* Para generar el cuadrupulo:
+   1. saca el operador   
+   2. saca derecho e izquierdo   
+   3. consulta el cubo
+   4. crea un temporal   
+   5. agrega el cuádruplo        
+   6. mete el temporal */
 void GeneradorCuadruplos::generar(Pos p)
 {
   OpCuadruplo op = pOper_.top();
@@ -216,9 +219,6 @@ void GeneradorCuadruplos::np20_id_estatuto(const std::string& id, Pos p)
 }
 
 /* NP21  = : el id guardado debe ser una variable; id, su tipo y = a las pilas.
-   (cambia con return) Antes, dentro de una función int/float su propio
-   nombre era su valor de retorno (fib_n = ...). Ahora el valor se regresa
-   con return, así que asignar al nombre de una función es error. */
 void GeneradorCuadruplos::np21_asignacion()
 {
   const std::string& id = id_estatuto_;
@@ -302,9 +302,9 @@ void GeneradorCuadruplos::np29_inicio_cuerpo()
   sem_.actual().cuad_inicio = siguiente();
 }
 
-/* NP30  ] : (cambia con return) una función int/float debe tener al menos
+/* NP30  ] : una función int/float debe tener al menos
    un return; luego genera ENDFUNC. El ENDFUNC se sigue generando porque
-   las funciones void (y los caminos sin return) terminan con él. */
+   las funciones void terminan con el. */
 void GeneradorCuadruplos::np30_endfunc()
 {
   const Funcion& f = sem_.actual();
@@ -316,7 +316,7 @@ void GeneradorCuadruplos::np30_endfunc()
 
 /* ======================= Condicionales y ciclos ======================= */
 
-/* NP31 y NP35: la condición debe ser bool; GOTOF pendiente a PSaltos. */
+/* NP31 y NP35: la condicion debe ser bool; GOTOF pendiente a PSaltos. */
 void GeneradorCuadruplos::gotof(const std::string& estatuto, Pos p)
 {
   Tipo t;

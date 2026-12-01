@@ -1,9 +1,8 @@
 /* ============================================================
  * maquina_virtual.hpp — Máquina virtual de BabyDuck (programa aparte)
  *
- * La máquina virtual NO usa nada del compilador: no incluye sus
- * archivos ni se compila con ellos. Lo único que conoce es el archivo
- * OBJ que deja el compilador al terminar:
+ * La máquina virtual no usa nada del compilador, solo tieen acceso al archivo
+ * OBJ:
  *   - las funciones: dónde empieza cada una, cuánta memoria pide su
  *     ERA, la dirección de cada parámetro y su dir_retorno
  *   - la tabla de constantes

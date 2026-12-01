@@ -1,8 +1,7 @@
 /* ============================================================
  * cargador.cpp — La máquina virtual lee el archivo OBJ
  *
- * Formato (texto; las líneas que empiezan con # son comentarios):
- *
+ * Formato:
  *   BABYDUCK-OBJ 1
  *   FUNCIONES n
  *   nombre inicio var_int var_float temp_int temp_float temp_bool dir_retorno n_params p1 p2 ...
@@ -22,7 +21,7 @@ namespace vm {
 
 namespace {
 
-/* Siguiente línea que no esté vacía ni sea comentario. */
+/* Define si la siguiente linea que no este vacía ni sea comentario. */
 bool siguiente_linea(std::istream& is, std::string& linea)
 {
   while (std::getline(is, linea)) {
@@ -59,7 +58,7 @@ Programa cargar_obj(std::istream& is)
   if (!(cab >> palabra >> version) || palabra != "BABYDUCK-OBJ" || version != 1)
     throw std::runtime_error("no es un OBJ de BabyDuck");
 
-  /* Directorio de funciones (lo que pide la ejecución) */
+  /* Directorio de funciones */
   std::size_t n = encabezado(is, "FUNCIONES");
   for (std::size_t i = 0; i < n; ++i) {
     if (!siguiente_linea(is, linea)) throw std::runtime_error("OBJ incompleto en FUNCIONES");

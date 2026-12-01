@@ -1,6 +1,5 @@
 /* ============================================================
- * semantica.cpp — Cubo semántico, Tabla de Variables,
- *                 Directorio de Funciones y puntos neurálgicos
+ * semantica.cpp — Cubo semántico, Tabla de Variables, Directorio de Funciones y puntos neurálgicos
  * ============================================================ */
 
 #include "semantica.hpp"

@@ -14,7 +14,7 @@
  * (archivo.bd -> archivo.obj) con lo que necesita la máquina virtual:
  * funciones (inicio, recursos del ERA, parámetros, dir_retorno),
  * constantes y cuádruplos. Se ejecuta aparte:  ./babyduck_vm archivo.obj
- *   ./babyduck --obj otro.obj archivo.bd   escribe el OBJ con otro nombre
+ *   ./babyduck --obj otro.obj archivo.bd
  * ============================================================ */
 
 #include <cstdio>
@@ -113,7 +113,7 @@ int main(int argc, char** argv)
   semantica::Contexto sem;            // Directorio de Funciones + Tablas de Variables
   semantica::GeneradorCuadruplos gen(sem);   // Pilas + Fila de cuádruplos
   yy::parser parser(sem, gen);
-  int resultado = parser.parse();     // 0 = sin errores
+  int resultado = parser.parse();     // 0 = sin errores, error es otro valor 
   if (resultado == 0) {
     std::cout << "Programa válido: análisis léxico, sintáctico y semántico correctos.\n";
     if (tablas) {

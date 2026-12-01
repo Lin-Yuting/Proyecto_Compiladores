@@ -6,8 +6,8 @@
  *   3. Directorio de Funciones
  *   4. Contexto: el estado que usan los puntos neurálgicos de parser.y
  *
- * No depende de Bison: los errores se lanzan como ErrorSemantico
- * y parser.y los convierte en errores con línea y columna.
+ * Este no depende de Bison: los errores se lanzan como ErrorSemantico y liego
+ * parser.y los convierte en errores con línea y columna.
  * ============================================================ */
 
 #pragma once

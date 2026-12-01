@@ -24,7 +24,7 @@ namespace semantica {
 
 struct FuncionObj {
   std::string nombre;
-  int inicio = 0;                 /* primer cuádruplo de su cuerpo (0 en el programa) */
+  int inicio = 0;                 /* primer cuádruplo de del cuerpo (como el t1) */
   Recursos variables;             /* globales (programa) o locales (función) */
   Recursos temporales;
   int dir_retorno = -1;           /* int/float: dirección global de su valor */
